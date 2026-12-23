@@ -737,6 +737,7 @@ dialog{-webkit-overflow-scrolling:touch}
 }
 
 </style>
+<link rel="preload" as="image" href="网站素材/海报/opening.webp">
 </head>
 <body class="portfolio intro-open">
 <div class="rotate-device" id="rotate-device" role="status" aria-label="请将手机横屏观看">
@@ -755,7 +756,7 @@ dialog{-webkit-overflow-scrolling:touch}
 
 <main>
   <section class="hero" id="top" aria-label="作品集首页">
-    <div class="hero-visual"><video webkit-playsinline id="hero-video" src="作品集/运动鞋/创意广告/《城市由你定义》.mp4" data-desktop="作品集/运动鞋/创意广告/《城市由你定义》.mp4" data-mobile="作品集/运动鞋/创意广告/61128265-1a63-4818-820a-80925f70219a.mp4" autoplay muted loop playsinline preload="auto" aria-label="VOLT DISTRICT 运动鞋 AI 创意广告"></video></div>
+    <div class="hero-visual"><video webkit-playsinline id="hero-video" src="作品集/运动鞋/创意广告/《城市由你定义》.mp4" data-desktop="作品集/运动鞋/创意广告/《城市由你定义》.mp4" data-mobile="作品集/运动鞋/创意广告/61128265-1a63-4818-820a-80925f70219a.mp4" autoplay muted loop playsinline preload="none" poster="网站素材/海报/hero.webp" aria-label="VOLT DISTRICT 运动鞋 AI 创意广告"></video></div>
     <div class="hero-content">
       <p class="eyebrow"><span class="guide-dot"></span> AI VISUAL DESIGNER</p>
       <h1><span>想象，</span><span>即是现实<span class="accent">。</span></span></h1>
@@ -773,7 +774,7 @@ dialog{-webkit-overflow-scrolling:touch}
     <div class="section-label"><span>ABOUT ME</span><span>AI CONTENT CREATOR / VISUAL DESIGNER</span></div>
     <div class="about-layout">
       <figure class="profile-visual">
-        <div class="profile-frame"><img id="portrait-image" src="作品集IP形象/静态姿势/02_挥手欢迎.png" alt="小意挥手欢迎" loading="lazy"></div>
+        <div class="profile-frame"><img id="portrait-image" src="作品集IP形象/静态姿势/02_挥手欢迎.webp" alt="小意挥手欢迎" loading="lazy" decoding="async"></div>
         <figcaption><span>原创 IP / 小意</span><button id="portrait-toggle" type="button" aria-pressed="false">查看角色三视图 <span>↗</span></button></figcaption>
       </figure>
       <div class="about-content">
@@ -832,7 +833,7 @@ dialog{-webkit-overflow-scrolling:touch}
         </div>
         <div class="stage-footer">
           <div id="project-steps" class="project-steps" aria-label="项目导航"></div>
-          <button class="stage-helper" type="button" data-open-guide aria-label="与小意互动"><img id="stage-pose" src="作品集IP形象/静态姿势/03_向左指引.png" alt=""><span>想看什么？<small>问问小意 ↗</small></span></button>
+          <button class="stage-helper" type="button" data-open-guide aria-label="与小意互动"><img id="stage-pose" src="作品集IP形象/静态姿势/03_向左指引.webp" alt=""><span>想看什么？<small>问问小意 ↗</small></span></button>
         </div>
         <div class="stage-progress" aria-hidden="true"><i id="stage-progress"></i></div>
       </div>
@@ -883,7 +884,7 @@ dialog{-webkit-overflow-scrolling:touch}
       </div>
       <div class="skill-detail" id="skill-detail" role="tabpanel" tabindex="0">
         <div class="skill-copy"><p class="eyebrow" id="skill-label">GENERATION</p><h3 id="skill-title">让创意拥有形状</h3><p id="skill-description">围绕题材进行视觉设定、提示词设计、模型选择与多模型协同，精准控制画面风格，保持系列视觉一致。</p><span class="mono skill-tools" id="skill-tools">文本 / 图像 / 视频生成</span></div>
-        <div class="skill-figure"><img id="skill-pose" src="作品集IP形象/静态姿势/06_思考姿态.png" alt="小意 · 思考姿态" loading="lazy"></div>
+        <div class="skill-figure"><img id="skill-pose" src="作品集IP形象/静态姿势/06_思考姿态.webp" alt="小意 · 思考姿态" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </section>
@@ -892,20 +893,20 @@ dialog{-webkit-overflow-scrolling:touch}
     <div class="section-label"><span>CONTACT</span><span>LET'S CREATE TOGETHER</span></div>
     <div class="contact-layout">
       <div class="contact-content"><h2>下一次想象，<br>从这里开始<span class="accent">。</span></h2><p>期待与你一起创作新的故事。</p>
-      <div class="contact-links"><a href="tel:13695641776"><span>PHONE</span><strong>136 9564 1776</strong><b>↗</b></a><button id="copy-wechat" type="button"><span>WECHAT</span><strong>DY15555151272</strong><b>⧉</b></button><a class="contact-email" href="mailto:3139427130@qq.com"><span>EMAIL</span><strong>3139427130@qq.com</strong><b>↗</b></a></div><p id="copy-status" role="status"></p><a class="contact-qr" href="2ec83bbe69301049ef9d81a448d73909.jpg" target="_blank" rel="noopener"><img src="2ec83bbe69301049ef9d81a448d73909.jpg" alt="戴钥的微信二维码，扫码添加好友" loading="lazy"><div><strong>微信扫码联系</strong><span>点击查看原始二维码，手机端可长按保存。</span></div></a></div>
-      <a href="#top" class="farewell" aria-label="小意挥手告别，返回首页"><img src="作品集IP形象/静态姿势/07_挥手告别.png" alt="小意挥手告别" loading="lazy"><span>下次见！ ↑</span></a>
+      <div class="contact-links"><a href="tel:13695641776"><span>PHONE</span><strong>136 9564 1776</strong><b>↗</b></a><button id="copy-wechat" type="button"><span>WECHAT</span><strong>DY15555151272</strong><b>⧉</b></button><a class="contact-email" href="mailto:3139427130@qq.com"><span>EMAIL</span><strong>3139427130@qq.com</strong><b>↗</b></a></div><p id="copy-status" role="status"></p><a class="contact-qr" href="2ec83bbe69301049ef9d81a448d73909.webp" target="_blank" rel="noopener"><img src="2ec83bbe69301049ef9d81a448d73909.webp" alt="戴钥的微信二维码，扫码添加好友" loading="lazy" decoding="async"><div><strong>微信扫码联系</strong><span>点击查看原始二维码，手机端可长按保存。</span></div></a></div>
+      <a href="#top" class="farewell" aria-label="小意挥手告别，返回首页"><img src="作品集IP形象/静态姿势/07_挥手告别.webp" alt="小意挥手告别" loading="lazy" decoding="async"><span>下次见！ ↑</span></a>
     </div>
   </section>
 </main>
 
 <footer class="site-footer"><a href="./" class="wordmark">小意<span>.</span></a><span class="mono">© 2026 · AIGC VISUAL PORTFOLIO</span><a href="#top">返回顶部 ↑</a></footer>
 
-<button type="button" id="floating-guide" class="floating-guide" data-open-guide aria-label="打开小意互动向导"><img src="作品集IP形象/静态姿势/02_挥手欢迎.png" alt=""><span><strong>小意</strong><small id="guide-hint">带你探索作品集</small></span><b>↗</b></button>
+<button type="button" id="floating-guide" class="floating-guide" data-open-guide aria-label="打开小意互动向导"><img src="作品集IP形象/静态姿势/02_挥手欢迎.webp" alt=""><span><strong>小意</strong><small id="guide-hint">带你探索作品集</small></span><b>↗</b></button>
 
 <dialog id="guide-dialog" class="guide-dialog" aria-labelledby="guide-title">
   <button class="guide-close close-button" aria-label="关闭向导" type="button">×</button>
   <div class="guide-layout">
-    <div class="guide-visual"><div class="guide-orbit"></div><img id="guide-pose" src="作品集IP形象/静态姿势/02_挥手欢迎.png" alt="小意挥手" loading="lazy"><video webkit-playsinline id="guide-action" data-idle="IP动作/36bac9eb-2337-4c9a-b580-bdca6a584cf4 (1).mp4" data-point="IP动作/bd88a294-1696-4fc7-84f8-46748c3e82df.mp4" muted loop playsinline preload="none" aria-label="小意动作视频" hidden></video></div>
+    <div class="guide-visual"><div class="guide-orbit"></div><img id="guide-pose" src="作品集IP形象/静态姿势/02_挥手欢迎.webp" alt="小意挥手" loading="lazy" decoding="async"><video webkit-playsinline id="guide-action" data-idle="IP动作/36bac9eb-2337-4c9a-b580-bdca6a584cf4 (1).mp4" data-point="IP动作/bd88a294-1696-4fc7-84f8-46748c3e82df.mp4" muted loop playsinline preload="none" aria-label="小意动作视频" hidden></video></div>
     <div class="guide-conversation">
       <p class="eyebrow"><span class="guide-dot"></span> 小意 · 作品集向导</p>
       <h2 id="guide-title">嘿，<br>很高兴见到你<span class="accent">。</span></h2>
@@ -926,7 +927,7 @@ dialog{-webkit-overflow-scrolling:touch}
   <div id="case-feature" class="case-feature"></div><div id="case-video-switcher" class="case-video-switcher" aria-label="项目广告与创意视频"></div><div id="case-story" class="case-story"></div><h3 class="case-gallery-heading">项目交付与作品文件</h3><div id="gallery"></div>
 </dialog>
 <section class="intro-stage intro-overlay intro-v2" aria-label="开场">
-  <video webkit-playsinline id="opening" src="作品集IP形象/12月22日.mp4" data-desktop="作品集IP形象/12月22日.mp4" data-mobile="IP动作/36bac9eb-2337-4c9a-b580-bdca6a584cf4 (1).mp4" autoplay muted loop playsinline preload="auto" aria-label="小意个人IP开场影像"></video>
+  <video webkit-playsinline id="opening" src="作品集IP形象/12月22日.mp4" data-desktop="作品集IP形象/12月22日.mp4" data-mobile="IP动作/36bac9eb-2337-4c9a-b580-bdca6a584cf4 (1).mp4" autoplay muted loop playsinline preload="metadata" poster="网站素材/海报/opening.webp" aria-label="小意个人IP开场影像"></video>
   <div class="intro-shade"></div>
   <header class="intro-header"><a class="wordmark" href="./"><span class="mark">◈</span> 小意<span class="accent">.</span></a><span class="mono">AIGC / VISUAL PORTFOLIO</span></header>
   <div class="intro-content"><div class="mono intro-kicker"><span class="signal"></span> AIGC VISUAL PORTFOLIO</div><h1>你好，<br>我是<span>戴钥。</span></h1><p>小意 · AI 视觉设计师作品集</p><a class="primary" id="enter-portfolio" href="#top">打开我的世界 <span>↗</span></a></div>
@@ -976,25 +977,25 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/运动鞋/品牌包装与视觉规范/01_品牌包装与视觉规范.jpg",
+            "src": "作品集/运动鞋/品牌包装与视觉规范/01_品牌包装与视觉规范.webp",
             "name": "01_品牌包装与视觉规范",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/品牌包装与视觉规范/02_品牌包装系统.jpg",
+            "src": "作品集/运动鞋/品牌包装与视觉规范/02_品牌包装系统.webp",
             "name": "02_品牌包装系统",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/品牌包装与视觉规范/03_三款配色规范.jpg",
+            "src": "作品集/运动鞋/品牌包装与视觉规范/03_三款配色规范.webp",
             "name": "03_三款配色规范",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/品牌包装与视觉规范/04_标识与品牌应用.jpg",
+            "src": "作品集/运动鞋/品牌包装与视觉规范/04_标识与品牌应用.webp",
             "name": "04_标识与品牌应用",
             "type": "image"
           }
@@ -1005,25 +1006,25 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/运动鞋/商业产品摄影/05_商业摄影_暗夜疾行_成对版.jpg",
+            "src": "作品集/运动鞋/商业产品摄影/05_商业摄影_暗夜疾行_成对版.webp",
             "name": "05_商业摄影_暗夜疾行_成对版",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/商业产品摄影/06_商业摄影_冰域穿行.jpg",
+            "src": "作品集/运动鞋/商业产品摄影/06_商业摄影_冰域穿行.webp",
             "name": "06_商业摄影_冰域穿行",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/商业产品摄影/07_商业摄影_粉色脉冲.jpg",
+            "src": "作品集/运动鞋/商业产品摄影/07_商业摄影_粉色脉冲.webp",
             "name": "07_商业摄影_粉色脉冲",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/商业产品摄影/08_商业摄影_三款系列合照.jpg",
+            "src": "作品集/运动鞋/商业产品摄影/08_商业摄影_三款系列合照.webp",
             "name": "08_商业摄影_三款系列合照",
             "type": "image"
           }
@@ -1034,25 +1035,25 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/运动鞋/产品微距摄影/15_微距摄影_鞋面网布.jpg",
+            "src": "作品集/运动鞋/产品微距摄影/15_微距摄影_鞋面网布.webp",
             "name": "15_微距摄影_鞋面网布",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/产品微距摄影/16_微距摄影_金属银拼接.jpg",
+            "src": "作品集/运动鞋/产品微距摄影/16_微距摄影_金属银拼接.webp",
             "name": "16_微距摄影_金属银拼接",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/产品微距摄影/17_微距摄影_立体鞋底.jpg",
+            "src": "作品集/运动鞋/产品微距摄影/17_微距摄影_立体鞋底.webp",
             "name": "17_微距摄影_立体鞋底",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/产品微距摄影/18_微距摄影_鞋带与缝线.jpg",
+            "src": "作品集/运动鞋/产品微距摄影/18_微距摄影_鞋带与缝线.webp",
             "name": "18_微距摄影_鞋带与缝线",
             "type": "image"
           }
@@ -1063,37 +1064,37 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/运动鞋/运动模特商业大片/09_运动模特_都市夜跑.jpg",
+            "src": "作品集/运动鞋/运动模特商业大片/09_运动模特_都市夜跑.webp",
             "name": "09_运动模特_都市夜跑",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/运动模特商业大片/10_运动模特_冰域晨跑.jpg",
+            "src": "作品集/运动鞋/运动模特商业大片/10_运动模特_冰域晨跑.webp",
             "name": "10_运动模特_冰域晨跑",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/运动模特商业大片/11_运动模特_粉色街头.jpg",
+            "src": "作品集/运动鞋/运动模特商业大片/11_运动模特_粉色街头.webp",
             "name": "11_运动模特_粉色街头",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/运动模特商业大片/12_运动模特_城市通勤.jpg",
+            "src": "作品集/运动鞋/运动模特商业大片/12_运动模特_城市通勤.webp",
             "name": "12_运动模特_城市通勤",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/运动模特商业大片/13_运动模特_起跑准备.jpg",
+            "src": "作品集/运动鞋/运动模特商业大片/13_运动模特_起跑准备.webp",
             "name": "13_运动模特_起跑准备",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/运动模特商业大片/14_运动模特_上脚特写.jpg",
+            "src": "作品集/运动鞋/运动模特商业大片/14_运动模特_上脚特写.webp",
             "name": "14_运动模特_上脚特写",
             "type": "image"
           }
@@ -1104,25 +1105,25 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/运动鞋/品牌系列海报/24_品牌海报_突破每一步.jpg",
+            "src": "作品集/运动鞋/品牌系列海报/24_品牌海报_突破每一步.webp",
             "name": "24_品牌海报_突破每一步",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/品牌系列海报/25_品牌海报_暗夜疾行.jpg",
+            "src": "作品集/运动鞋/品牌系列海报/25_品牌海报_暗夜疾行.webp",
             "name": "25_品牌海报_暗夜疾行",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/品牌系列海报/26_品牌海报_冰域穿行.jpg",
+            "src": "作品集/运动鞋/品牌系列海报/26_品牌海报_冰域穿行.webp",
             "name": "26_品牌海报_冰域穿行",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/品牌系列海报/27_品牌海报_粉色脉冲.jpg",
+            "src": "作品集/运动鞋/品牌系列海报/27_品牌海报_粉色脉冲.webp",
             "name": "27_品牌海报_粉色脉冲",
             "type": "image"
           }
@@ -1133,31 +1134,31 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/运动鞋/电商主图/19_电商主图_三款系列.jpg",
+            "src": "作品集/运动鞋/电商主图/19_电商主图_三款系列.webp",
             "name": "19_电商主图_三款系列",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/电商主图/20_电商主图_暗夜疾行.jpg",
+            "src": "作品集/运动鞋/电商主图/20_电商主图_暗夜疾行.webp",
             "name": "20_电商主图_暗夜疾行",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/电商主图/21_电商主图_冰域穿行.jpg",
+            "src": "作品集/运动鞋/电商主图/21_电商主图_冰域穿行.webp",
             "name": "21_电商主图_冰域穿行",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/电商主图/22_电商主图_粉色脉冲.jpg",
+            "src": "作品集/运动鞋/电商主图/22_电商主图_粉色脉冲.webp",
             "name": "22_电商主图_粉色脉冲",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/电商主图/23_电商主图_上脚展示.jpg",
+            "src": "作品集/运动鞋/电商主图/23_电商主图_上脚展示.webp",
             "name": "23_电商主图_上脚展示",
             "type": "image"
           }
@@ -1168,55 +1169,55 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/运动鞋/电商详情页/详情页/01_品牌首屏.jpg",
+            "src": "作品集/运动鞋/电商详情页/详情页/01_品牌首屏.webp",
             "name": "01_品牌首屏",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/电商详情页/详情页/02_三款配色.jpg",
+            "src": "作品集/运动鞋/电商详情页/详情页/02_三款配色.webp",
             "name": "02_三款配色",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/电商详情页/详情页/03_鞋身结构.jpg",
+            "src": "作品集/运动鞋/电商详情页/详情页/03_鞋身结构.webp",
             "name": "03_鞋身结构",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/电商详情页/详情页/04_鞋面材质.jpg",
+            "src": "作品集/运动鞋/电商详情页/详情页/04_鞋面材质.webp",
             "name": "04_鞋面材质",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/电商详情页/详情页/05_鞋底与工艺.jpg",
+            "src": "作品集/运动鞋/电商详情页/详情页/05_鞋底与工艺.webp",
             "name": "05_鞋底与工艺",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/电商详情页/详情页/06_运动场景.jpg",
+            "src": "作品集/运动鞋/电商详情页/详情页/06_运动场景.webp",
             "name": "06_运动场景",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/电商详情页/详情页/07_上脚与穿搭.jpg",
+            "src": "作品集/运动鞋/电商详情页/详情页/07_上脚与穿搭.webp",
             "name": "07_上脚与穿搭",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/运动鞋/电商详情页/详情页/08_产品信息与收尾.jpg",
+            "src": "作品集/运动鞋/电商详情页/详情页/08_产品信息与收尾.webp",
             "name": "08_产品信息与收尾",
             "type": "image"
           },
           {
             "tall": true,
-            "src": "作品集/运动鞋/电商详情页/VOLT_DISTRICT_电商详情页_8屏完整长图.jpg",
+            "src": "作品集/运动鞋/电商详情页/VOLT_DISTRICT_电商详情页_8屏完整长图.webp",
             "name": "VOLT_DISTRICT_电商详情页_8屏完整长图",
             "type": "image"
           }
@@ -1329,55 +1330,55 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/美妆/美妆商业视觉图/01_人物产品主视觉_象牙白裙.jpg",
+            "src": "作品集/美妆/美妆商业视觉图/01_人物产品主视觉_象牙白裙.webp",
             "name": "01_人物产品主视觉_象牙白裙",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/美妆商业视觉图/02_半身产品肖像.jpg",
+            "src": "作品集/美妆/美妆商业视觉图/02_半身产品肖像.webp",
             "name": "02_半身产品肖像",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/美妆商业视觉图/03_面部美妆特写.jpg",
+            "src": "作品集/美妆/美妆商业视觉图/03_面部美妆特写.webp",
             "name": "03_面部美妆特写",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/美妆商业视觉图/04_唇釉上妆.jpg",
+            "src": "作品集/美妆/美妆商业视觉图/04_唇釉上妆.webp",
             "name": "04_唇釉上妆",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/美妆商业视觉图/05_广角产品前景.jpg",
+            "src": "作品集/美妆/美妆商业视觉图/05_广角产品前景.webp",
             "name": "05_广角产品前景",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/美妆商业视觉图/06_高机位倚靠肖像.jpg",
+            "src": "作品集/美妆/美妆商业视觉图/06_高机位倚靠肖像.webp",
             "name": "06_高机位倚靠肖像",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/美妆商业视觉图/07_正面品牌主视觉.jpg",
+            "src": "作品集/美妆/美妆商业视觉图/07_正面品牌主视觉.webp",
             "name": "07_正面品牌主视觉",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/美妆商业视觉图/08_产品静物.jpg",
+            "src": "作品集/美妆/美妆商业视觉图/08_产品静物.webp",
             "name": "08_产品静物",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/美妆商业视觉图/09_质地与刷头特写.jpg",
+            "src": "作品集/美妆/美妆商业视觉图/09_质地与刷头特写.webp",
             "name": "09_质地与刷头特写",
             "type": "image"
           }
@@ -1388,19 +1389,19 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/美妆/商业海报/P01_奢华产品海报.jpg",
+            "src": "作品集/美妆/商业海报/P01_奢华产品海报.webp",
             "name": "P01_奢华产品海报",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/商业海报/P02_时尚人物海报.jpg",
+            "src": "作品集/美妆/商业海报/P02_时尚人物海报.webp",
             "name": "P02_时尚人物海报",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/商业海报/P03_色彩创意海报.jpg",
+            "src": "作品集/美妆/商业海报/P03_色彩创意海报.webp",
             "name": "P03_色彩创意海报",
             "type": "image"
           }
@@ -1434,31 +1435,31 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/美妆/电商主图/01_电商主图_玫瑰本色.jpg",
+            "src": "作品集/美妆/电商主图/01_电商主图_玫瑰本色.webp",
             "name": "01_电商主图_玫瑰本色",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/电商主图/02_主图_色号.jpg",
+            "src": "作品集/美妆/电商主图/02_主图_色号.webp",
             "name": "02_主图_色号",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/电商主图/03_主图_上唇.jpg",
+            "src": "作品集/美妆/电商主图/03_主图_上唇.webp",
             "name": "03_主图_上唇",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/电商主图/04_主图_细节.jpg",
+            "src": "作品集/美妆/电商主图/04_主图_细节.webp",
             "name": "04_主图_细节",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/电商主图/05_主图_生活方式.jpg",
+            "src": "作品集/美妆/电商主图/05_主图_生活方式.webp",
             "name": "05_主图_生活方式",
             "type": "image"
           }
@@ -1469,55 +1470,55 @@ const projects = [
         "files": [
           {
             "tall": true,
-            "src": "作品集/美妆/电商详情页/详情页_8屏长图.jpg",
+            "src": "作品集/美妆/电商详情页/详情页_8屏长图.webp",
             "name": "详情页_8屏长图",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/电商详情页/D01_详情首屏.jpg",
+            "src": "作品集/美妆/电商详情页/D01_详情首屏.webp",
             "name": "D01_详情首屏",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/电商详情页/D02_色号.jpg",
+            "src": "作品集/美妆/电商详情页/D02_色号.webp",
             "name": "D02_色号",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/电商详情页/D03_质地.jpg",
+            "src": "作品集/美妆/电商详情页/D03_质地.webp",
             "name": "D03_质地",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/电商详情页/D04_上唇.jpg",
+            "src": "作品集/美妆/电商详情页/D04_上唇.webp",
             "name": "D04_上唇",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/电商详情页/D05_刷头.jpg",
+            "src": "作品集/美妆/电商详情页/D05_刷头.webp",
             "name": "D05_刷头",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/电商详情页/D06_包装.jpg",
+            "src": "作品集/美妆/电商详情页/D06_包装.webp",
             "name": "D06_包装",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/电商详情页/D07_日常.jpg",
+            "src": "作品集/美妆/电商详情页/D07_日常.webp",
             "name": "D07_日常",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/美妆/电商详情页/D08_品牌收尾.jpg",
+            "src": "作品集/美妆/电商详情页/D08_品牌收尾.webp",
             "name": "D08_品牌收尾",
             "type": "image"
           }
@@ -1593,25 +1594,25 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/护手霜/品牌包装与视觉规范/01_品牌包装与视觉规范.jpg",
+            "src": "作品集/护手霜/品牌包装与视觉规范/01_品牌包装与视觉规范.webp",
             "name": "01_品牌包装与视觉规范",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/品牌包装与视觉规范/02_包装结构_中文版.jpg",
+            "src": "作品集/护手霜/品牌包装与视觉规范/02_包装结构_中文版.webp",
             "name": "02_包装结构_中文版",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/品牌包装与视觉规范/03_色彩与香型_中文版.jpg",
+            "src": "作品集/护手霜/品牌包装与视觉规范/03_色彩与香型_中文版.webp",
             "name": "03_色彩与香型_中文版",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/品牌包装与视觉规范/04_字体与品牌应用_中文版.jpg",
+            "src": "作品集/护手霜/品牌包装与视觉规范/04_字体与品牌应用_中文版.webp",
             "name": "04_字体与品牌应用_中文版",
             "type": "image"
           }
@@ -1622,25 +1623,25 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/护手霜/四款香型商业产品摄影/05_商业摄影_无花果与雪松.jpg",
+            "src": "作品集/护手霜/四款香型商业产品摄影/05_商业摄影_无花果与雪松.webp",
             "name": "05_商业摄影_无花果与雪松",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/四款香型商业产品摄影/06_商业摄影_玫瑰与白麝香.jpg",
+            "src": "作品集/护手霜/四款香型商业产品摄影/06_商业摄影_玫瑰与白麝香.webp",
             "name": "06_商业摄影_玫瑰与白麝香",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/四款香型商业产品摄影/07_商业摄影_佛手柑与绿茶.jpg",
+            "src": "作品集/护手霜/四款香型商业产品摄影/07_商业摄影_佛手柑与绿茶.webp",
             "name": "07_商业摄影_佛手柑与绿茶",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/四款香型商业产品摄影/08_商业摄影_琥珀与檀木.jpg",
+            "src": "作品集/护手霜/四款香型商业产品摄影/08_商业摄影_琥珀与檀木.webp",
             "name": "08_商业摄影_琥珀与檀木",
             "type": "image"
           }
@@ -1651,7 +1652,7 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/护手霜/膏体质地微距摄影/10_膏体质地_微距摄影.jpg",
+            "src": "作品集/护手霜/膏体质地微距摄影/10_膏体质地_微距摄影.webp",
             "name": "10_膏体质地_微距摄影",
             "type": "image"
           }
@@ -1662,7 +1663,7 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/护手霜/手部模特护理大片/09_手部护理_主视觉.jpg",
+            "src": "作品集/护手霜/手部模特护理大片/09_手部护理_主视觉.webp",
             "name": "09_手部护理_主视觉",
             "type": "image"
           }
@@ -1673,31 +1674,31 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/护手霜/品牌系列海报/24_品牌海报01_四种香气.jpg",
+            "src": "作品集/护手霜/品牌系列海报/24_品牌海报01_四种香气.webp",
             "name": "24_品牌海报01_四种香气",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/品牌系列海报/25_品牌海报02_林间暖意.jpg",
+            "src": "作品集/护手霜/品牌系列海报/25_品牌海报02_林间暖意.webp",
             "name": "25_品牌海报02_林间暖意",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/品牌系列海报/26_品牌海报03_花间低语.jpg",
+            "src": "作品集/护手霜/品牌系列海报/26_品牌海报03_花间低语.webp",
             "name": "26_品牌海报03_花间低语",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/品牌系列海报/27_品牌海报04_清晨茶息.jpg",
+            "src": "作品集/护手霜/品牌系列海报/27_品牌海报04_清晨茶息.webp",
             "name": "27_品牌海报04_清晨茶息",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/品牌系列海报/28_品牌海报05_暮色余温.jpg",
+            "src": "作品集/护手霜/品牌系列海报/28_品牌海报05_暮色余温.webp",
             "name": "28_品牌海报05_暮色余温",
             "type": "image"
           }
@@ -1708,31 +1709,31 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/护手霜/电商主图/11_电商主图_四款香型.jpg",
+            "src": "作品集/护手霜/电商主图/11_电商主图_四款香型.webp",
             "name": "11_电商主图_四款香型",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/电商主图/12_电商主图_无花果与雪松.jpg",
+            "src": "作品集/护手霜/电商主图/12_电商主图_无花果与雪松.webp",
             "name": "12_电商主图_无花果与雪松",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/电商主图/13_电商主图_玫瑰与白麝香_统一版.jpg",
+            "src": "作品集/护手霜/电商主图/13_电商主图_玫瑰与白麝香_统一版.webp",
             "name": "13_电商主图_玫瑰与白麝香_统一版",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/电商主图/14_电商主图_佛手柑与绿茶_统一版.jpg",
+            "src": "作品集/护手霜/电商主图/14_电商主图_佛手柑与绿茶_统一版.webp",
             "name": "14_电商主图_佛手柑与绿茶_统一版",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/电商主图/15_电商主图_琥珀与檀木_统一版.jpg",
+            "src": "作品集/护手霜/电商主图/15_电商主图_琥珀与檀木_统一版.webp",
             "name": "15_电商主图_琥珀与檀木_统一版",
             "type": "image"
           }
@@ -1743,55 +1744,55 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/护手霜/电商详情页/16_详情页01_品牌首屏.jpg",
+            "src": "作品集/护手霜/电商详情页/16_详情页01_品牌首屏.webp",
             "name": "16_详情页01_品牌首屏",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/电商详情页/17_详情页02_四款香型.jpg",
+            "src": "作品集/护手霜/电商详情页/17_详情页02_四款香型.webp",
             "name": "17_详情页02_四款香型",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/电商详情页/18_详情页03_香氛灵感.jpg",
+            "src": "作品集/护手霜/电商详情页/18_详情页03_香氛灵感.webp",
             "name": "18_详情页03_香氛灵感",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/电商详情页/19_详情页04_乳霜质地.jpg",
+            "src": "作品集/护手霜/电商详情页/19_详情页04_乳霜质地.webp",
             "name": "19_详情页04_乳霜质地",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/电商详情页/20_详情页05_手部护理.jpg",
+            "src": "作品集/护手霜/电商详情页/20_详情页05_手部护理.webp",
             "name": "20_详情页05_手部护理",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/电商详情页/21_详情页06_包装细节.jpg",
+            "src": "作品集/护手霜/电商详情页/21_详情页06_包装细节.webp",
             "name": "21_详情页06_包装细节",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/电商详情页/22_详情页07_使用方法.jpg",
+            "src": "作品集/护手霜/电商详情页/22_详情页07_使用方法.webp",
             "name": "22_详情页07_使用方法",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/护手霜/电商详情页/23_详情页08_规格与收尾.jpg",
+            "src": "作品集/护手霜/电商详情页/23_详情页08_规格与收尾.webp",
             "name": "23_详情页08_规格与收尾",
             "type": "image"
           },
           {
             "tall": true,
-            "src": "作品集/护手霜/电商详情页/VELUNE_电商详情页_8屏完整长图.jpg",
+            "src": "作品集/护手霜/电商详情页/VELUNE_电商详情页_8屏完整长图.webp",
             "name": "VELUNE_电商详情页_8屏完整长图",
             "type": "image"
           }
@@ -1882,55 +1883,55 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R01_三分之四主参考.jpg",
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R01_三分之四主参考.webp",
             "name": "FT01_R01_三分之四主参考",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R02_侧视图.jpg",
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R02_侧视图.webp",
             "name": "FT01_R02_侧视图",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R03_正视图.jpg",
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R03_正视图.webp",
             "name": "FT01_R03_正视图",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R04_背视图.jpg",
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R04_背视图.webp",
             "name": "FT01_R04_背视图",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R05_俯视图.jpg",
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R05_俯视图.webp",
             "name": "FT01_R05_俯视图",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R06A_织物与拉片特写.jpg",
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R06A_织物与拉片特写.webp",
             "name": "FT01_R06A_织物与拉片特写",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R06B_金属车架特写.jpg",
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R06B_金属车架特写.webp",
             "name": "FT01_R06B_金属车架特写",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R06C_前轮转向组件特写.jpg",
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R06C_前轮转向组件特写.webp",
             "name": "FT01_R06C_前轮转向组件特写",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R07_折叠状态_概念参考.jpg",
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R07_折叠状态_概念参考.webp",
             "name": "FT01_R07_折叠状态_概念参考",
             "type": "image"
           }
@@ -1941,43 +1942,43 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L01_白底主图.jpg",
+            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L01_白底主图.webp",
             "name": "FT01_L01_白底主图",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L02_户外生活方式.jpg",
+            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L02_户外生活方式.webp",
             "name": "FT01_L02_户外生活方式",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L03_装载空间.jpg",
+            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L03_装载空间.webp",
             "name": "FT01_L03_装载空间",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L04_折叠状态对比.jpg",
+            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L04_折叠状态对比.webp",
             "name": "FT01_L04_折叠状态对比",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L05_材质与结构细节.jpg",
+            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L05_材质与结构细节.webp",
             "name": "FT01_L05_材质与结构细节",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L06_尺寸与收纳示意.jpg",
+            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L06_尺寸与收纳示意.webp",
             "name": "FT01_L06_尺寸与收纳示意",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L07_多场景组合.jpg",
+            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L07_多场景组合.webp",
             "name": "FT01_L07_多场景组合",
             "type": "image"
           }
@@ -1988,31 +1989,31 @@ const projects = [
         "files": [
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/亚马逊 A+ 详情页/FT01_A01_品牌主视觉.jpg",
+            "src": "作品集/户外(亚马逊平台）/亚马逊 A+ 详情页/FT01_A01_品牌主视觉.webp",
             "name": "FT01_A01_品牌主视觉",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/亚马逊 A+ 详情页/FT01_A02_核心卖点.jpg",
+            "src": "作品集/户外(亚马逊平台）/亚马逊 A+ 详情页/FT01_A02_核心卖点.webp",
             "name": "FT01_A02_核心卖点",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/亚马逊 A+ 详情页/FT01_A03_收纳与尺寸.jpg",
+            "src": "作品集/户外(亚马逊平台）/亚马逊 A+ 详情页/FT01_A03_收纳与尺寸.webp",
             "name": "FT01_A03_收纳与尺寸",
             "type": "image"
           },
           {
             "tall": false,
-            "src": "作品集/户外(亚马逊平台）/亚马逊 A+ 详情页/FT01_A04_品牌生活故事.jpg",
+            "src": "作品集/户外(亚马逊平台）/亚马逊 A+ 详情页/FT01_A04_品牌生活故事.webp",
             "name": "FT01_A04_品牌生活故事",
             "type": "image"
           },
           {
             "tall": true,
-            "src": "作品集/户外(亚马逊平台）/亚马逊 A+ 详情页/FT01_Aplus_完整详情页长图.jpg",
+            "src": "作品集/户外(亚马逊平台）/亚马逊 A+ 详情页/FT01_Aplus_完整详情页长图.webp",
             "name": "FT01_Aplus_完整详情页长图",
             "type": "image"
           }
@@ -2458,6 +2459,9 @@ const framework = {
 
 </script>
 <script>
+const VIDEO_PREVIEWS = {"作品集/AI漫剧/宠物沟通师/01宠物-一改.mp4": "网站素材/预览/pv_d597ef900c.mp4", "作品集/AI漫剧/宠物沟通师/08二改-宠物 (1).mp4": "网站素材/预览/pv_76de242c05.mp4", "作品集/AI漫剧/岳飞传/01.mp4": "网站素材/预览/pv_c9c78fd8c1.mp4", "作品集/AI漫剧/岳飞传/12月22日 (1).mp4": "网站素材/预览/pv_165b0cc773.mp4", "作品集/AI漫剧/弥天记/2im无水印.mp4": "网站素材/预览/pv_7682527561.mp4", "作品集/AI漫剧/弥天记/弥天有片尾.mp4": "网站素材/预览/pv_8dff7c65f8.mp4", "作品集/AI漫剧/弥天记/弥天预告无水印.mp4": "网站素材/预览/pv_b93bf666ec.mp4", "作品集/AI漫剧/班超传/34班超-二改.mp4": "网站素材/预览/pv_4891cfc34e.mp4", "作品集/AI漫剧/班超传/39 (1) (1).mp4": "网站素材/预览/pv_d16edcb620.mp4", "作品集/AI漫剧/班超传/45 (1).mp4": "网站素材/预览/pv_777cba658c.mp4", "作品集/户外(亚马逊平台）/高级CGI产品展示/FOLDTRAIL推车广告视频方案.mp4": "网站素材/预览/pv_4bd7f65c50.mp4", "作品集/户外(亚马逊平台）/高级CGI产品展示/《机械之美》视频方案.mp4": "网站素材/预览/pv_1fba519055.mp4", "作品集/护手霜/创意产品广告/12秒巴黎古典公寓美妆广告视频生成提示词 (1).mp4": "网站素材/预览/pv_beaf734f1d.mp4", "作品集/护手霜/创意产品广告/2bbaebe5-a073-4e9c-85f8-8f2529e6266f.mp4": "网站素材/预览/pv_7333b7a5a1.mp4", "作品集/美妆/品牌视觉/30c1ee837b22ea8211db873dbc95b353_raw.mp4": "网站素材/预览/pv_05e93b1752.mp4", "作品集/美妆/品牌视觉/59b6237d-50c6-4edc-a140-e8fdb8b45700.mp4": "网站素材/预览/pv_a061c2ad58.mp4", "作品集/美妆/品牌视觉/5b372f786dd5c25e020b3ecef99238c2_raw.mp4": "网站素材/预览/pv_3ffb179ca2.mp4", "作品集/运动鞋/创意广告/1009c8b6-7b77-468d-b3b4-d4e90c909392.mp4": "网站素材/预览/pv_01b1b27e6a.mp4", "作品集/运动鞋/创意广告/61128265-1a63-4818-820a-80925f70219a.mp4": "网站素材/预览/pv_d72bc182a7.mp4", "作品集/运动鞋/创意广告/VOLT DISTRICT运动鞋广告视频方案.mp4": "网站素材/预览/pv_93e30e7e94.mp4", "作品集/运动鞋/创意广告/《城市由你定义》.mp4": "网站素材/预览/pv_578c2fe893.mp4"};
+const VIDEO_POSTERS = {"作品集/AI漫剧/宠物沟通师/01宠物-一改.mp4": "网站素材/预览/ps_d597ef900c.webp", "作品集/AI漫剧/宠物沟通师/08二改-宠物 (1).mp4": "网站素材/预览/ps_76de242c05.webp", "作品集/AI漫剧/岳飞传/01.mp4": "网站素材/预览/ps_c9c78fd8c1.webp", "作品集/AI漫剧/岳飞传/12月22日 (1).mp4": "网站素材/预览/ps_165b0cc773.webp", "作品集/AI漫剧/弥天记/2im无水印.mp4": "网站素材/预览/ps_7682527561.webp", "作品集/AI漫剧/弥天记/弥天有片尾.mp4": "网站素材/预览/ps_8dff7c65f8.webp", "作品集/AI漫剧/弥天记/弥天预告无水印.mp4": "网站素材/预览/ps_b93bf666ec.webp", "作品集/AI漫剧/班超传/34班超-二改.mp4": "网站素材/预览/ps_4891cfc34e.webp", "作品集/AI漫剧/班超传/39 (1) (1).mp4": "网站素材/预览/ps_d16edcb620.webp", "作品集/AI漫剧/班超传/45 (1).mp4": "网站素材/预览/ps_777cba658c.webp", "作品集/户外(亚马逊平台）/高级CGI产品展示/FOLDTRAIL推车广告视频方案.mp4": "网站素材/预览/ps_4bd7f65c50.webp", "作品集/户外(亚马逊平台）/高级CGI产品展示/《机械之美》视频方案.mp4": "网站素材/预览/ps_1fba519055.webp", "作品集/护手霜/创意产品广告/12秒巴黎古典公寓美妆广告视频生成提示词 (1).mp4": "网站素材/预览/ps_beaf734f1d.webp", "作品集/护手霜/创意产品广告/2bbaebe5-a073-4e9c-85f8-8f2529e6266f.mp4": "网站素材/预览/ps_7333b7a5a1.webp", "作品集/美妆/品牌视觉/30c1ee837b22ea8211db873dbc95b353_raw.mp4": "网站素材/预览/ps_05e93b1752.webp", "作品集/美妆/品牌视觉/59b6237d-50c6-4edc-a140-e8fdb8b45700.mp4": "网站素材/预览/ps_a061c2ad58.webp", "作品集/美妆/品牌视觉/5b372f786dd5c25e020b3ecef99238c2_raw.mp4": "网站素材/预览/ps_3ffb179ca2.webp", "作品集/运动鞋/创意广告/1009c8b6-7b77-468d-b3b4-d4e90c909392.mp4": "网站素材/预览/ps_01b1b27e6a.webp", "作品集/运动鞋/创意广告/61128265-1a63-4818-820a-80925f70219a.mp4": "网站素材/预览/ps_d72bc182a7.webp", "作品集/运动鞋/创意广告/VOLT DISTRICT运动鞋广告视频方案.mp4": "网站素材/预览/ps_93e30e7e94.webp", "作品集/运动鞋/创意广告/《城市由你定义》.mp4": "网站素材/预览/ps_578c2fe893.webp"};
+
 const projectThemes = {
   volt:['#273641','#171c22'],beauty:['#674f4e','#2b2021'],velune:['#786143','#30261d'],foldtrail:['#475642','#232a22'],
   banchao:['#504032','#241d18'],yuefei:['#474b43','#232620'],mitian:['#3a3d54','#1d1c2a'],pet:['#605443','#28231c']
@@ -2528,7 +2532,13 @@ function makeVideo(src,title,mode) {
 }
 
 function createMedia(file,mode='gallery') {
-  if(file.type==='video') return makeVideo(file.src,file.name,mode);
+  if(file.type==='video'){
+    const usePreview=mode==='stage'||mode==='peek'||mode==='tile';
+    const src=usePreview&&VIDEO_PREVIEWS[file.src]?VIDEO_PREVIEWS[file.src]:file.src;
+    const video=makeVideo(src,file.name,mode);
+    if(usePreview&&VIDEO_POSTERS[file.src])video.poster=VIDEO_POSTERS[file.src];
+    return video;
+  }
   const img = document.createElement('img');
   img.src=file.src;
   img.alt=file.name;
@@ -3043,7 +3053,7 @@ const portraitToggle = document.querySelector('#portrait-toggle');
 portraitToggle.addEventListener('click',()=>{
   const turned = portrait.classList.toggle('is-turnaround');
   portraitImage.src = turned
-    ? '作品集IP形象/exec-8e14200e-d4ca-4cc5-8f19-32472e3253fa.png'
+    ? '作品集IP形象/exec-8e14200e-d4ca-4cc5-8f19-32472e3253fa.webp'
     : poseRoot+'02_挥手欢迎.png';
   portraitImage.alt = turned ? '小意 IP 三视图' : '小意挥手欢迎';
   portraitToggle.innerHTML = turned ? '返回角色正面 <span>↗</span>' : '查看角色三视图 <span>↗</span>';
@@ -3192,6 +3202,7 @@ function updateHeroPlayback(){
   else heroVideo.pause();
 }
 function selectHeroVideo(){
+  if(document.body.classList.contains('intro-open'))return;
   const source=heroMobile.matches?heroVideo.dataset.mobile:heroVideo.dataset.desktop;
   if(heroVideo.getAttribute('src')!==source){heroVideo.src=source;heroVideo.load();}
   updateHeroPlayback();
@@ -3212,6 +3223,7 @@ if(heroMobile.addEventListener)heroMobile.addEventListener('change',selectHeroVi
 else heroMobile.addListener(selectHeroVideo);
 document.addEventListener('visibilitychange',updateHeroPlayback);
 document.addEventListener('portfolio:modal',updateHeroPlayback);
+document.addEventListener('portfolio:enter',selectHeroVideo);
 const heroObserver=new IntersectionObserver(entries=>{
   heroVisible=entries[0].isIntersecting;
   updateHeroPlayback();
@@ -3309,6 +3321,7 @@ enter.addEventListener('click', event => {
     document.body.classList.remove('intro-open');
     opening.pause();
     window.scrollTo(0,0);
+    document.dispatchEvent(new Event('portfolio:enter'));
   }, 350);
 });
 
