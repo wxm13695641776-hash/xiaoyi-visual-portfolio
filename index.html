@@ -1,0 +1,3320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11110f"><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>小意 — 戴钥个人作品集</title>
+<meta name="description" content="小意（戴钥）的 AIGC 视觉作品集：AI 漫剧、品牌视觉与 AI 电商创作。">
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#11110f; --paper:#f1eee6; --muted:#aaa99f; --line:#393a33;
+  --accent:#d8e5a6; --pad:clamp(24px,5.8vw,94px);
+  --header:72px; --font:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header)}
+body{margin:0;background:var(--bg);color:var(--paper);font:15px/1.75 var(--font);overflow-x:hidden}
+img,video{display:block;max-width:100%;width:100%}
+a,button{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:default}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+h1,h2,h3,h4,p,figure{margin:0}
+h1,h2,h3,h4{letter-spacing:-.052em;line-height:1.13}
+.accent,.wordmark span{color:var(--accent)}
+.mono,.eyebrow,.section-label,.scroll-cue{font:11px/1.5 Consolas,"Courier New",monospace;letter-spacing:.09em}
+.eyebrow{color:var(--accent);display:flex;gap:9px;align-items:center}
+.guide-dot,.signal{display:inline-block;flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px #d8e5a66c}
+.wordmark{font-size:22px;line-height:1;font-weight:800;letter-spacing:-.065em;white-space:nowrap}
+.primary{display:inline-flex;align-items:center;justify-content:space-between;gap:32px;background:var(--accent);color:#191c10;border:1px solid var(--accent);padding:13px 18px;font-size:14px;font-weight:700;min-height:49px;transition:background .25s,transform .25s}
+.primary:hover{background:#f3ffcb;transform:translateY(-2px)}
+.primary span{font-size:21px;line-height:1}
+.text-link{font-size:14px;color:var(--accent);border-bottom:1px solid #d8e5a64f;padding-bottom:4px}
+.text-link:hover{border-color:var(--accent)}
+.section{max-width:1720px;margin:auto;padding:98px var(--pad);scroll-margin-top:74px}
+.section-label{display:flex;justify-content:space-between;gap:15px;color:#a4a797;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:34px}
+.section-label span:first-child{color:var(--accent)}
+.section h2{font-size:clamp(42px,5.3vw,88px);font-weight:750}
+.site-header{position:fixed;top:0;left:0;right:0;height:var(--header);z-index:8;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:linear-gradient(180deg,#10110fee,#11110f68);border-bottom:1px solid #d6d4c818;backdrop-filter:blur(10px)}
+.site-header nav{display:flex;gap:clamp(20px,3.6vw,52px);align-items:center;font-size:13px;color:#e0e1d8}
+.site-header nav a{transition:color .2s;white-space:nowrap}
+.site-header nav a:hover,.site-header nav a[aria-current="true"]{color:var(--accent)}
+.site-header nav span{color:var(--accent)}
+.header-guide{justify-self:end;display:flex;gap:9px;align-items:center;padding:8px 12px;background:none;border:1px solid #d8e5a650;color:#d9e3c0;font-size:12px;white-space:nowrap}
+.header-guide:hover{background:#d8e5a61a}
+.hero{position:relative;isolation:isolate;min-height:620px;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden;padding:var(--header) var(--pad) 54px}
+.hero-visual{position:absolute;inset:0;overflow:hidden;z-index:-3;background:#1b1c1d}
+.hero-visual img{height:100%;object-fit:cover;object-position:center 51%;will-change:transform;transform:translateY(var(--hero-shift,0px)) scale(1.025)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#0d0e0ded 0%,#0d0e0dc2 25%,#0d0e0d55 53%,transparent 72%),linear-gradient(0deg,#0e0f0dea 0%,transparent 29%,transparent 80%,#1516114a)}
+.hero-content{position:relative;max-width:780px;width:62%;margin-top:var(--hero-shift,0px)}
+.hero-content .eyebrow{margin-bottom:20px}
+.hero h1{font-size:clamp(64px,8.2vw,134px);line-height:1.04;letter-spacing:-.085em;font-weight:800}
+.hero h1>span{display:block}
+.hero-description{margin-top:27px;max-width:460px;color:#dedfd3;font-size:clamp(14px,1.3vw,18px);line-height:1.85}
+.hero-actions{display:flex;align-items:center;gap:24px;margin-top:30px;flex-wrap:wrap}
+.hero-direct{font-size:13px;border-bottom:1px solid #e3e8ce66;padding:10px 0}
+.hero-direct span{margin-left:8px;color:var(--accent)}
+.hero-caption{position:absolute;bottom:29px;right:var(--pad);display:flex;flex-direction:column;text-align:right;color:#c8d1bd;font-size:12px}
+.hero-caption span:first-child{font:700 17px/1.5 Consolas,monospace;letter-spacing:.05em;color:#f5f4ea}
+.scroll-cue{position:absolute;bottom:29px;left:var(--pad);display:flex;gap:10px;align-items:center;color:#d6d8cb}
+.scroll-cue i{height:30px;width:1px;background:var(--accent);transform-origin:top;animation:scrollTick 1.9s ease infinite}
+@keyframes scrollTick{0%{scale:1 .15;opacity:.4}50%{scale:1 1;opacity:1}100%{scale:1 .15;opacity:.4}}
+.hero-content>*{animation:heroEnter .75s cubic-bezier(.22,.61,.36,1) both}
+.hero-content h1{animation-delay:.09s}.hero-content .hero-description{animation-delay:.18s}.hero-actions{animation-delay:.27s}
+@keyframes heroEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.about{padding-top:110px}
+.about-layout{display:grid;grid-template-columns:minmax(270px,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,106px);align-items:center}
+.profile-visual{border:1px solid #3d3d34;background:#1b1c17}
+.profile-frame{height:clamp(340px,43vw,570px);background:radial-gradient(ellipse at 50% 53%,#4b4232,#22221a 57%,#191a15);overflow:hidden;display:flex;align-items:center}
+.profile-frame img{height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 10px 18px #0004);padding:15px}
+.profile-visual.is-turnaround .profile-frame{background:#eee6db}
+.profile-visual.is-turnaround img{filter:none;padding:0}
+.profile-visual figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;font-size:12px;color:#aeb09e;border-top:1px solid var(--line)}
+.profile-visual figcaption button{border:0;background:none;color:var(--accent);padding:0;font-size:12px;text-align:right}
+.about-content h2{margin-bottom:22px}
+.about-content .intro-line{color:var(--paper);font-size:clamp(18px,2vw,23px);margin-bottom:13px;font-weight:500}
+.about-content>p,.experience p{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-block:1px solid var(--line);padding:21px 0;margin:28px 0}
+.stats strong{display:block;font:42px/1.15 Consolas,monospace;color:var(--accent)}
+.stats strong span{font-size:22px}
+.stats small{color:#c8c9be;font-size:12px}
+.experience .mono{color:var(--accent)}.experience h3{font-size:19px;margin:7px 0}.experience p{font-size:14px}
+.about-links{display:flex;gap:20px;flex-wrap:wrap;margin-top:19px}
+.works{border-top:1px solid var(--line);--tone:#363f35;--toneDark:#202720}
+.works-intro{padding-bottom:38px}
+.works-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.works-heading h2{max-width:800px}.works-heading p{max-width:270px;color:var(--muted);font-size:14px;padding-bottom:9px}
+.work-track{position:relative;max-width:1720px;margin:auto;padding:0 var(--pad);--stages:1}
+.work-stage{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto 2px;gap:18px;padding:18px 0 12px;min-height:460px;background:#11110f}
+@media(min-width:900px) and (min-height:500px){
+  .work-track{height:calc(100svh - var(--header) + (var(--stages) - 1)*52vh)}
+  .work-stage{position:sticky;top:var(--header);height:calc(100svh - var(--header));max-height:790px}
+}
+.stage-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.filter{display:flex;gap:7px;flex-wrap:wrap}
+.filter button{background:transparent;border:1px solid #44463b;padding:6px 12px;font-size:12px;color:#aeb0a1;transition:background .2s,color .2s;border-radius:2px}
+.filter button.active,.filter button:hover{color:#15180d;background:var(--accent);border-color:var(--accent)}
+.stage-index{color:var(--accent);font-size:14px}
+.stage-layout{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.65fr);gap:clamp(21px,4vw,64px);min-height:0}
+.stage-info{display:flex;flex-direction:column;justify-content:center;min-width:0;position:relative;padding-bottom:4px}
+.stage-category{color:var(--accent);font-size:11px;margin-bottom:12px;text-transform:uppercase}
+.stage-info h3{font-size:clamp(32px,4.25vw,70px);line-height:.99;overflow-wrap:anywhere;letter-spacing:-.06em;margin-bottom:15px}
+#project-subtitle{color:#e2e3d7;font-size:14px;font-weight:600;line-height:1.5}
+#project-summary{font-size:13px;line-height:1.7;color:#aaa99d;margin:11px 0 22px;max-width:380px}
+.stage-info .case-link{align-self:flex-start;font-size:13px;min-height:44px;padding:10px 13px}
+.stage-navigation{display:flex;gap:7px;margin-top:16px}
+.stage-navigation button{width:42px;height:42px;border:1px solid var(--line);background:transparent;line-height:1;font-size:21px;transition:background .2s}
+.stage-navigation button:hover:not(:disabled){background:var(--accent);color:#15180d}
+.stage-navigation button:disabled{color:#64665c}
+.stage-visual{position:relative;min-height:0;min-width:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,var(--tone),var(--toneDark) 60%,#151612 95%);border:1px solid #dadebd22;display:flex;align-items:center;justify-content:center;transition:background .5s}
+.stage-media{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:clamp(10px,1.2vw,20px);overflow:hidden}
+.stage-media img,.stage-media video{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 12px 20px #0004)}
+.stage-media.is-changing{animation:stageReveal .55s cubic-bezier(.22,.61,.36,1) both}
+.stage-info.is-changing{animation:stageText .45s ease both}
+@keyframes stageReveal{from{opacity:.2;clip-path:inset(0 9% 0 9%);transform:scale(.985)}to{opacity:1;clip-path:inset(0 0 0 0);transform:scale(1)}}
+@keyframes stageText{from{opacity:.3;transform:translateY(7px)}to{opacity:1;transform:none}}
+.stage-open{position:absolute;right:14px;top:14px;border:1px solid #fcfff078;background:#1315107b;color:var(--paper);border-radius:50%;width:44px;height:44px;font-size:21px;line-height:1;transition:background .25s}
+.stage-open:hover{background:var(--accent);color:#16180e}
+.visual-index{position:absolute;left:15px;bottom:13px;background:#10110da8;padding:4px 8px;color:#e5e9da;font-size:10px}
+.stage-footer{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:45px}
+.project-steps{display:flex;gap:8px;align-items:center;min-width:0}
+.project-steps button{padding:4px 9px;border:1px solid var(--line);background:none;line-height:1.5;color:#9fa294;font-size:12px;white-space:nowrap;transition:color .2s,border-color .2s}
+.project-steps button.selected{border-color:var(--accent);color:var(--accent)}
+.stage-helper{display:flex;align-items:center;gap:5px;background:none;border:none;min-width:0;text-align:left;font-size:12px;color:#dadfc7;padding:0}
+.stage-helper img{height:64px;width:48px;object-fit:contain;pointer-events:none}
+.stage-helper span{line-height:1.3}.stage-helper small{display:block;color:var(--accent);font-size:10px}
+.stage-helper:hover span{color:var(--accent)}
+.stage-progress{height:2px;background:#36382b}
+.stage-progress i{display:block;height:100%;width:20%;background:var(--accent);transition:width .3s ease}
+.project-index{padding-top:48px;padding-bottom:95px}
+.project-index-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.project-index-head h3{font-size:29px}.project-index-head .mono{color:var(--muted)}
+.project-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.project-tile{background:none;border:0;padding:0;text-align:left;min-width:0}
+.tile-image{aspect-ratio:1.15;display:flex;overflow:hidden;align-items:center;justify-content:center;background:var(--tile-tone,#262a20);padding:7px;position:relative}
+.tile-image img,.tile-image video{height:100%;width:100%;object-fit:contain;transition:transform .4s ease}
+.project-tile:hover .tile-image img,.project-tile:hover .tile-image video{transform:scale(1.035)}
+.tile-info{border-bottom:1px solid var(--line);padding:10px 1px;display:flex;align-items:start;justify-content:space-between;gap:5px}
+.tile-info strong{font-size:13px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}.tile-info span{color:var(--accent);font-size:14px}
+.skills{border-top:1px solid var(--line)}
+.skills h2{margin-bottom:34px}
+.skills-layout{display:grid;grid-template-columns:minmax(200px,.8fr) minmax(0,1.4fr);gap:35px}
+.skill-list{border-top:1px solid var(--line);min-width:0}
+.skill-tab{border:0;border-bottom:1px solid var(--line);background:transparent;color:#929586;display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;min-height:81px;width:100%;padding:13px 14px;transition:background .25s,color .25s}
+.skill-tab span:first-child{font:12px Consolas,monospace}
+.skill-tab strong{font-size:clamp(17px,2vw,23px);font-weight:550;overflow-wrap:anywhere}
+.skill-tab span:last-child{font-size:18px}
+.skill-tab:hover,.skill-tab.active{background:#24271d;color:var(--accent)}
+.skill-detail{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,.8fr);gap:10px;align-items:center;background:radial-gradient(ellipse at 80% 50%,#303626,#1a1b15 65%);min-height:324px;border:1px solid var(--line);padding:30px 16px 26px 32px;overflow:hidden}
+.skill-copy{position:relative;z-index:1}
+.skill-copy .eyebrow{margin-bottom:12px}
+.skill-copy h3{font-size:clamp(25px,3vw,40px);margin-bottom:15px}
+.skill-copy>p:not(.eyebrow){color:#b6b8aa;font-size:14px;line-height:1.85}
+.skill-tools{color:var(--accent);display:block;margin-top:20px;font-size:10px}
+.skill-figure{height:310px;display:flex;align-items:center;justify-content:center}
+.skill-figure img{height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px #0007)}
+.contact{border-top:1px solid var(--line);padding-bottom:72px;background:radial-gradient(ellipse at 79% 55%,#292b1d,transparent 65%)}
+.contact-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.42fr);gap:20px;align-items:center}
+.contact-content h2{font-size:clamp(44px,6.6vw,103px);margin-bottom:22px}
+.contact-content>p{color:var(--muted);margin-bottom:25px}
+.contact-links{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.contact-links a,.contact-links button{position:relative;text-align:left;background:#191b15;border:0;padding:18px;color:#e5e7d8;overflow-wrap:anywhere}
+.contact-links button{border-left:1px solid var(--line)}
+.contact-links a:hover,.contact-links button:hover{background:#262c1d}
+.contact-links span{display:block;font:11px Consolas,monospace;color:#a8ae99;margin-bottom:5px}
+.contact-links strong{font-size:clamp(16px,1.95vw,23px);font-weight:500}
+.contact-links b{position:absolute;right:11px;top:12px;color:var(--accent)}
+#copy-status{font-size:12px;min-height:1.6em;margin-top:8px}
+.farewell{display:flex;flex-direction:column;align-items:center;position:relative;min-width:0}
+.farewell img{height:clamp(250px,34vw,490px);object-fit:contain;transition:transform .3s;filter:drop-shadow(0 20px 20px #0006)}
+.farewell:hover img{transform:translateY(-5px)}
+.farewell span{font-size:13px;position:absolute;right:0;bottom:7px;border:1px solid #596146;color:var(--accent);background:#1c2115e8;padding:6px 10px}
+.site-footer{padding:22px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line);color:#a6aa98;font-size:12px;padding-right:max(var(--pad),164px)}
+.site-footer .wordmark{color:var(--paper)}
+.floating-guide{position:fixed;right:20px;bottom:18px;z-index:9;display:flex;align-items:center;gap:9px;padding:5px 11px 5px 5px;border:1px solid #818b5d;background:#191d14f2;border-radius:40px;color:#eceee2;box-shadow:0 8px 24px #0007;text-align:left;transition:transform .2s}
+.floating-guide:hover{transform:translateY(-3px)}
+.floating-guide img{width:45px;height:45px;border-radius:50%;object-fit:cover;object-position:center 16%;background:#333827}
+.floating-guide strong{display:block;font-size:12px}.floating-guide small{display:block;color:#adb69b;font-size:10px}
+.floating-guide b{margin-left:6px;font-size:17px;color:var(--accent);line-height:1}
+dialog{color:var(--paper);background:#151710;border:1px solid #535b42;max-height:90svh;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#070806db;backdrop-filter:blur(7px)}
+dialog[open]{animation:dialogEnter .35s cubic-bezier(.22,.61,.36,1) both}
+@keyframes dialogEnter{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+body.dialog-open{overflow:hidden}
+.close-button{position:absolute;top:18px;right:18px;width:43px;height:43px;display:grid;place-items:center;background:#151710aa;border:1px solid #697153;color:#e5edd0;font-size:28px;line-height:1;z-index:2}
+.close-button:hover{background:var(--accent);color:#12150f}
+.guide-dialog{width:min(1000px,94vw);padding:30px;max-height:90svh}
+.guide-layout{display:grid;grid-template-columns:minmax(230px,.85fr) minmax(0,1fr);gap:clamp(20px,4vw,55px);align-items:center;min-height:430px}
+.guide-visual{height:min(500px,64vh);min-height:250px;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.guide-orbit{position:absolute;inset:12%;background:radial-gradient(ellipse at center,#b7ac6847,transparent 72%);border-radius:50%;z-index:-1}
+.guide-visual img{height:100%;object-fit:contain;filter:drop-shadow(0 18px 22px #0009)}
+.guide-conversation{padding:24px 24px 20px 0}
+.guide-conversation .eyebrow{margin-bottom:17px}
+.guide-conversation h2{font-size:clamp(35px,4.4vw,61px);margin-bottom:19px}
+.guide-conversation>p:not(.eyebrow){color:#c7cbb9;margin-bottom:14px;font-size:14px;line-height:1.7}
+.guide-choices{display:grid;gap:7px}
+.guide-choices button{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#262a1d;border:1px solid #434939;padding:11px 14px;text-align:left;font-size:13px;color:#e8eadb;transition:background .2s,color .2s;min-height:43px}
+.guide-choices button span{font-size:17px;color:var(--accent)}
+.guide-choices button:hover,.guide-choices button.selected{background:var(--accent);color:#15180e;border-color:var(--accent)}
+.guide-choices button:hover span,.guide-choices button.selected span{color:#15180e}
+.guide-response{min-height:1.8em;margin-top:10px}
+.guide-visual.is-reacting img{animation:reactPose .45s ease both}
+@keyframes reactPose{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
+.detail-dialog{width:min(1170px,94vw);padding:clamp(22px,4vw,45px)}
+.detail-header{position:relative;padding-right:54px}
+.detail-header .close-button{right:0;top:0}
+.detail-header h2{font-size:clamp(31px,5vw,60px);margin:12px 0}
+.detail-desc{color:var(--muted);max-width:790px;margin:20px 0 30px}
+#gallery h3{font-size:24px;margin:30px 0 14px}
+.gallery-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gallery-group figure{border:1px solid #393c30;background:#10110e}
+.gallery-group img,.gallery-group video{height:auto;max-height:78vh;object-fit:contain;margin:auto}
+.gallery-group figcaption{padding:9px 12px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.gallery-group .tall{grid-column:1/-1}.gallery-group .tall img{max-height:none;max-width:780px}
+.reveal{opacity:0;transform:translateY(22px);transition:transform .6s ease,opacity .6s ease}
+.reveal.visible{opacity:1;transform:none}
+/* Original motion cover */
+.intro-stage{height:100svh;min-height:450px;position:relative;overflow:hidden;background:#11110f;display:flex;align-items:end}
+.intro-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .55s,opacity .55s}
+.intro-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#11110fdd,#11110f77 29%,transparent 66%),linear-gradient(0deg,#11110fdd,transparent 45%,transparent 82%,#11110f94)}
+.intro-header,.intro-footer{position:absolute;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:center}
+.intro-header{top:28px}.intro-footer{bottom:29px;color:#dbded1}
+.intro-content{position:relative;padding:0 var(--pad);margin-bottom:12vh;max-width:760px;transition:opacity .35s,transform .45s}
+.intro-kicker{color:#dce4c6;margin-bottom:14px}.intro-kicker .signal{margin-right:7px}
+.intro-content h1{font-size:clamp(58px,7.8vw,115px);line-height:1.03;font-weight:750}
+.intro-content h1 span{color:var(--accent)}.intro-content p{margin:18px 0 25px;color:#e2e4d8}
+.intro-stage.is-leaving .intro-content{opacity:0;transform:translateY(-15px)}
+.intro-stage.is-leaving video{opacity:.25;transform:scale(1.035)}
+.video-controls{display:flex;gap:8px}.sound{background:#11110f55;border:1px solid #d3d9bc55;padding:8px 12px;font-size:12px;color:#f0f2e5;min-height:36px}
+.video-progress{position:absolute;bottom:-10px;left:0;right:0;height:1px;background:#efefe433}
+.video-progress span{display:block;height:100%;width:0;background:var(--accent)}
+@media(min-width:900px) and (max-height:740px){
+ .hero{min-height:0;padding-bottom:45px}
+ .hero h1{font-size:clamp(60px,7.3vw,99px)}
+ .hero-description{margin-top:17px}
+ .hero-actions{margin-top:19px}
+ .stage-info h3{font-size:clamp(29px,3.6vw,56px);margin-bottom:9px}
+ .stage-category{margin-bottom:6px}
+ #project-summary{margin:8px 0 13px;line-height:1.6}
+ .stage-navigation{margin-top:10px}
+ .stage-helper img{height:45px;width:36px}
+ .work-stage{padding:13px 0 8px;gap:12px;min-height:0}
+ .stage-footer{min-height:42px}
+ .hero-caption,.scroll-cue{bottom:17px}
+}
+@media(max-width:899px){
+ :root{--header:66px;--pad:clamp(20px,4.7vw,42px)}
+ .section{padding-block:66px}
+ .site-header{grid-template-columns:auto 1fr auto;gap:20px}
+ .site-header nav{justify-content:center;gap:18px}
+ .header-guide{padding:8px;font-size:11px}
+ .hero{height:90svh;min-height:630px;align-items:end;padding-bottom:112px}
+ .hero-visual img{object-position:64% center}
+ .hero:before{background:linear-gradient(0deg,#11110f 0%,#11110fe7 22%,#11110f6f 58%,#11110f0a 90%),linear-gradient(90deg,#11110f55,transparent 72%)}
+ .hero-content{width:100%;max-width:680px}
+ .hero h1{font-size:clamp(60px,9.7vw,99px)}
+ .hero-description{max-width:500px}
+ .about-layout{grid-template-columns:.85fr 1fr;gap:26px}
+ .profile-frame{height:400px}
+ .works-heading{align-items:start;flex-direction:column;gap:13px}
+ .works-heading p{max-width:520px}
+ .work-stage{min-height:0;gap:15px}
+ .stage-layout{grid-template-columns:1fr;gap:16px}
+ .stage-visual{height:clamp(290px,61vw,500px);grid-row:1}
+ .stage-info{padding-block:0 8px}
+ .stage-info h3{font-size:clamp(35px,6vw,56px)}
+ #project-summary{max-width:680px}
+ .stage-footer{gap:7px}
+ .project-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .skills-layout{grid-template-columns:1fr;gap:15px}
+ .skill-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line)}
+ .skill-tab{min-height:65px;border-right:1px solid var(--line)}
+ .skill-detail{min-height:260px}
+ .skill-figure{height:260px}
+ .contact-layout{grid-template-columns:1fr minmax(120px,.38fr)}
+ .contact-links{grid-template-columns:1fr}
+ .contact-links button{border-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:600px){
+ :root{--header:58px;--pad:20px}
+ .site-header{grid-template-columns:auto 1fr;gap:10px;padding-inline:var(--pad)}
+ .wordmark{font-size:20px}
+ .site-header nav{gap:13px;justify-content:flex-end;font-size:11px}
+ .header-guide{display:none}
+ .hero{height:92svh;min-height:620px;padding-bottom:98px}
+ .hero-visual img{object-position:64% 31%}
+ .hero h1{font-size:clamp(54px,11.8vw,71px)}
+ .hero-content .eyebrow{margin-bottom:13px}
+ .hero-description{margin-top:18px;font-size:14px}
+ .hero-actions{gap:16px;margin-top:20px}
+ .primary{padding:11px 13px;min-height:44px;gap:18px;font-size:13px}
+ .hero-direct{font-size:12px}
+ .hero-caption{bottom:23px;font-size:10px}.hero-caption span:first-child{font-size:13px}
+ .scroll-cue{bottom:23px;font-size:9px;gap:6px;letter-spacing:.04em}
+ .scroll-cue i{height:22px}
+ .section-label{font-size:9px;margin-bottom:24px}
+ .about-layout{grid-template-columns:1fr;gap:28px}
+ .profile-frame{height:clamp(290px,85vw,405px)}
+ .about-content h2{margin-bottom:16px}
+ .stats{gap:8px}
+ .stats small{font-size:10px}
+ .stats strong{font-size:34px}
+ .section h2{font-size:clamp(39px,9.8vw,62px)}
+ .works-intro{padding-bottom:23px}
+ .stage-visual{height:clamp(265px,83vw,395px)}
+ .stage-media{padding:8px}
+ .stage-header{gap:8px}
+ .filter{gap:5px}.filter button{font-size:11px;padding:6px 8px}
+ .stage-index{font-size:12px}
+ .project-steps{gap:5px}
+ .project-steps button{padding:4px 8px;font-size:10px}
+ .stage-helper img{height:45px;width:34px}
+ .stage-helper>span{font-size:10px}
+ .stage-helper small{font-size:9px}
+ .project-index{padding-top:38px}
+ .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .skill-tab{min-height:66px;padding:9px;grid-template-columns:17px minmax(0,1fr) 13px;gap:6px}
+ .skill-tab strong{font-size:15px}
+ .skill-tab span:last-child{font-size:16px}
+ .skill-detail{padding:20px 6px 17px 18px;grid-template-columns:minmax(0,1fr) minmax(85px,.62fr);gap:0}
+ .skill-copy h3{font-size:26px}
+ .skill-copy>p:not(.eyebrow){font-size:13px}
+ .skill-figure{height:220px}
+ .contact-layout{grid-template-columns:1fr}
+ .contact-content h2{font-size:clamp(43px,10.4vw,64px)}
+ .farewell{max-width:230px;justify-self:end;margin-top:-10px}
+ .farewell img{height:265px}
+ .site-footer{padding-right:var(--pad);padding-bottom:80px;flex-wrap:wrap;font-size:11px;gap:14px}
+ .site-footer .mono{font-size:10px}
+ .floating-guide{right:12px;bottom:12px;padding:4px 9px 4px 4px}
+ .floating-guide img{width:36px;height:36px}
+ .floating-guide small{font-size:9px}
+ .guide-dialog{padding:22px 17px;width:94vw;max-height:92svh}
+ .guide-layout{grid-template-columns:1fr;gap:6px;min-height:auto}
+ .guide-visual{height:clamp(140px,27vh,210px);min-height:0}
+ .guide-conversation{padding:0}
+ .guide-conversation h2{font-size:33px;margin-bottom:10px}
+ .guide-conversation h2 br{display:none}
+ .guide-conversation .eyebrow{margin-bottom:9px}
+ .guide-conversation>p:not(.eyebrow){margin-bottom:12px}
+ .guide-choices button{min-height:40px;padding:9px 11px}
+ .close-button{top:10px;right:10px;width:38px;height:38px}
+ .gallery-group{grid-template-columns:1fr}
+ .intro-stage video{object-position:center}
+ .intro-shade{background:linear-gradient(0deg,#11110fef 3%,#11110f8f 35%,transparent 70%),linear-gradient(180deg,#11110fb4,transparent 28%)}
+ .intro-content{padding:0 var(--pad);margin-bottom:86px}
+ .intro-content h1{font-size:clamp(52px,12vw,75px)}
+ .intro-header{top:19px}.intro-header .mono{font-size:10px;text-align:right;max-width:120px}
+ .intro-footer{bottom:24px}.intro-footer>.mono{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}
+ .hero-visual img{transform:none}.hero-content{margin-top:0}.reveal{opacity:1;transform:none}
+}
+.visual-index{border:1px solid #cbd4ad45;cursor:pointer;min-height:31px;color:#e5e9da;background:#10110dd4;text-align:left;padding:5px 9px}.visual-index:hover{color:#11150c;background:var(--accent)}
+.guide-orbit:after{content:"小意";position:absolute;font-size:clamp(54px,9vw,142px);line-height:1;letter-spacing:-.1em;color:transparent;-webkit-text-stroke:1px #c4cb9959;white-space:nowrap;left:50%;top:44%;transform:translate(-50%,-50%);z-index:-1}
+@media(max-width:600px){.guide-orbit:after{font-size:55px}}
+.stage-media{touch-action:pan-y;cursor:grab;user-select:none}
+.stage-media:active{cursor:grabbing}
+.stage-media img,.stage-media video{pointer-events:none}
+.stage-next-preview{display:none}
+@media(min-width:900px){
+  .stage-visual.has-next{display:grid;grid-template-columns:minmax(0,1fr) 84px;align-items:stretch}
+  .stage-visual.has-next .stage-open{right:95px}
+  .stage-next-preview:not([hidden]){background:linear-gradient(180deg,var(--peek-tone,#383e2c),#171911);border:0;border-left:1px solid #d8decf2a;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:12px 7px;align-items:center;color:#ecf0dd;width:100%;min-width:0;overflow:hidden;text-align:center;transition:filter .2s}
+  .stage-next-preview:hover{filter:brightness(1.25)}
+  .stage-next-preview>span{font:10px Consolas,monospace;letter-spacing:.03em;color:var(--paper)}
+  .stage-next-preview>div{width:100%;height:62%;max-height:220px;min-height:0;display:flex;align-items:center}
+  .stage-next-preview img,.stage-next-preview video{height:auto;max-height:100%;object-fit:contain}
+  .stage-next-preview strong{font-size:10px;font-weight:500;line-height:1.25;overflow-wrap:anywhere}
+}
+.hero-caption{right:max(var(--pad),190px)}
+@media(min-width:900px) and (min-aspect-ratio:16/9){
+ .hero-visual{background:#101210}
+ .hero-visual img{object-fit:contain;object-position:right center;transform:translateY(var(--hero-shift,0px))}
+}
+@media(min-width:601px) and (max-height:720px){
+ .guide-dialog{padding:18px 24px}
+ .guide-layout{min-height:0;gap:24px}
+ .guide-visual{height:min(425px,73vh);min-height:0}
+ .guide-conversation{padding:8px 32px 8px 0}
+ .guide-conversation .eyebrow{margin-bottom:8px}
+ .guide-conversation h2{font-size:clamp(32px,3.4vw,44px);margin-bottom:9px}
+ .guide-conversation>p:not(.eyebrow){font-size:13px;margin-bottom:10px}
+ .guide-choices{gap:5px}
+ .guide-choices button{min-height:36px;padding:7px 10px}
+ .guide-response{margin-top:8px;margin-bottom:0;min-height:1.6em}
+}
+@media(max-width:600px){.hero-caption{right:var(--pad);bottom:72px}.scroll-cue{bottom:75px}.floating-guide{bottom:12px}}
+.hero-visual{top:var(--header)}
+@media(max-width:600px){.hero-visual{bottom:auto;height:52%;background:#151714}.hero-visual img{object-fit:contain;object-position:center top;transform:none}.hero:before{background:linear-gradient(0deg,#11110f 0%,#11110f 39%,#11110fb3 54%,transparent 81%)}}
+
+/* Compact touch layouts and safe areas */
+@media(max-width:899px){
+  .site-header nav a{display:flex;align-items:center;min-height:42px}
+  .stage-navigation button{width:44px;height:44px}
+  .stage-open{width:44px;height:44px}
+  .filter button{min-height:39px}
+  .project-steps button{min-height:36px}
+  .stage-helper{min-height:44px}
+  .visual-index{min-height:40px}
+  .guide-choices button{min-height:44px}
+}
+@media(max-width:600px){
+  .floating-guide{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}
+  .site-footer{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .intro-footer{bottom:max(24px,calc(env(safe-area-inset-bottom) + 10px))}
+  .intro-content{margin-bottom:calc(83px + env(safe-area-inset-bottom))}
+  .guide-dialog{max-height:calc(100svh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  .guide-dialog .guide-layout{gap:4px}
+  .guide-dialog .guide-conversation h2{line-height:1.13}
+}
+@media(max-width:600px) and (max-height:720px){
+  .guide-dialog{padding:14px 14px 12px}
+  .guide-visual{height:clamp(115px,21vh,155px)}
+  .guide-conversation h2{font-size:30px;margin-bottom:8px}
+  .guide-conversation .eyebrow{margin-bottom:6px}
+  .guide-conversation>p:not(.eyebrow){font-size:12px;margin-bottom:8px}
+  .guide-choices{gap:5px}
+  .guide-choices button{padding:7px 10px;min-height:42px;font-size:12px}
+  .guide-response{margin-top:7px}
+}
+@media(max-width:360px){
+  .site-header nav{gap:9px}
+  .hero-actions{gap:12px}
+  .stage-footer{gap:4px}
+  .project-steps{gap:4px}.project-steps button{padding:4px 6px}
+  .stage-helper img{width:30px}
+  .stage-helper small{font-size:8px}
+}
+@media(min-width:601px) and (max-width:899px) and (max-height:520px){
+  .hero{height:100svh;min-height:0;align-items:center;padding-top:var(--header);padding-bottom:26px}
+  .hero-content{max-width:65%;margin-top:0}
+  .hero h1{font-size:clamp(39px,6.8vw,60px)}
+  .hero-content .eyebrow{margin-bottom:8px}
+  .hero-description{font-size:13px;margin-top:8px;line-height:1.55}
+  .hero-actions{margin-top:10px;gap:14px}
+  .hero-actions .primary{min-height:39px;padding:8px 12px}
+  .hero:before{background:linear-gradient(90deg,#11110fe9,#11110fa8 39%,transparent 77%),linear-gradient(0deg,#11110fba,transparent 28%)}
+  .hero-visual img{object-fit:contain;object-position:right center}
+  .hero-caption{bottom:13px}.scroll-cue{display:none}
+}
+/* Video-first presentation and responsive project methods */
+.hero-visual video{height:100%;width:100%;object-fit:contain;object-position:right center;will-change:transform;transform:translateY(var(--hero-shift,0px));background:#0d0e0e}
+.hero-caption{display:flex;flex-direction:row;align-items:center;gap:12px}
+.hero-caption>div{display:flex;flex-direction:column;text-align:right}
+.hero-play{display:grid;place-items:center;width:40px;height:40px;background:#11110fa8;border:1px solid #d6dfb45e;border-radius:50%;font-size:17px;color:#edeee5;line-height:1}
+.hero-play:hover{background:var(--accent);color:#161910}
+.project-steps{max-width:100%;overflow-x:auto;scrollbar-width:none;flex:1}
+.project-steps::-webkit-scrollbar{display:none}
+.project-steps button{flex:none}
+.stage-helper{flex:none}
+.project-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}
+.tile-image{aspect-ratio:16/10;background:#171913;padding:0}
+.tile-image video{width:100%;height:100%;object-fit:contain;background:#10110f}
+.stage-media video{background:#10110f;pointer-events:none}
+.stage-next-preview video{background:#10110f}
+.stage-media{padding:9px}
+.case-feature{background:#0b0c0b;border:1px solid var(--line);margin:14px 0 32px;width:100%;display:flex;align-items:center;justify-content:center;min-height:180px}
+.case-feature video{width:100%;max-height:min(65vh,680px);height:auto;object-fit:contain}
+.case-story{display:grid;gap:24px;padding-bottom:38px;border-bottom:1px solid var(--line)}
+.case-overview,.case-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.case-overview article,.case-results article{padding:22px;background:#202119;min-width:0}
+.case-overview h3,.case-results h3{font-size:21px;margin-bottom:12px}
+.case-overview p,.case-results p,.case-steps p{color:#c3c4b8;font-size:14px;line-height:1.75}
+.case-heading,.case-gallery-heading{font-size:27px}
+.case-gallery-heading{margin-top:37px}
+.case-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);padding:0;margin:0;list-style:none}
+.case-steps li{background:#171915;padding:17px 20px;position:relative;padding-left:52px;min-width:0}
+.case-steps li>span{position:absolute;left:15px;top:20px;color:var(--accent);font-size:14px}
+.case-steps h4{font-size:19px;margin-bottom:8px;color:#e3e5d7}
+.case-results ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.case-results li{border:1px solid #546147;padding:5px 8px;font-size:12px;color:#d7dfc3}
+.workflow{border-top:1px solid var(--line);background:radial-gradient(ellipse at 75% 37%,#252a1c,transparent 58%);}
+.workflow-heading{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:34px}
+.workflow-heading p{max-width:320px;color:var(--muted);padding-bottom:8px}
+.workflow-tracks{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:15px}
+.workflow-tracks button{background:transparent;border:1px solid #505847;color:#b5bca6;padding:10px 15px;font-size:13px;min-height:44px}
+.workflow-tracks button.active,.workflow-tracks button:hover{background:var(--accent);color:#15190e;border-color:var(--accent)}
+.workflow-intro{max-width:860px;color:#c5c8b7;font-size:14px;margin-bottom:20px}
+.workflow-layout{display:grid;grid-template-columns:minmax(210px,.63fr) minmax(0,1.4fr);gap:17px}
+.workflow-steps{display:grid;grid-template-rows:repeat(6,1fr);border:1px solid var(--line)}
+.workflow-step{display:flex;gap:15px;align-items:center;justify-content:flex-start;background:#171a14;border:0;border-bottom:1px solid var(--line);text-align:left;padding:14px 17px;color:#bdc0b2;transition:background .2s,color .2s}
+.workflow-step:last-child{border-bottom:0}
+.workflow-step>span{font:12px Consolas,monospace;color:#9da38f}
+.workflow-step strong{font-size:16px;font-weight:600;line-height:1.4}
+.workflow-step.active,.workflow-step:hover{background:#343e23;color:var(--accent)}
+.workflow-step.active>span{color:var(--accent)}
+.workflow-panel{position:relative;background:#1a1e16;border:1px solid #424c35;padding:28px 34px 32px;min-height:340px}
+.workflow-panel>.mono{color:var(--accent);margin-bottom:13px}
+.workflow-panel h3{font-size:clamp(28px,3.8vw,48px);margin-bottom:16px}
+.workflow-action{color:#c9cbbb;font-size:15px;line-height:1.75;max-width:660px}
+.workflow-panel dl{margin:23px 0 18px;display:grid;gap:16px}
+.workflow-panel dl div{border-top:1px solid #3c4633;padding-top:12px}
+.workflow-panel dt{font-size:11px;color:var(--accent);margin-bottom:4px}
+.workflow-panel dd{margin:0;color:#e0e1d6;font-size:14px}
+.workflow-panel .text-link,.workflow-assets .text-link{padding:0 0 4px;background:none;border:0;border-bottom:1px solid #d8e5a64f;text-align:left}
+.workflow-panel .text-link[hidden]{display:none}
+.workflow-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.workflow-nav button{background:transparent;border:1px solid #525b45;padding:7px 14px;min-width:44px;min-height:44px;color:var(--accent);font-size:19px;line-height:1}
+.workflow-nav button:hover:not(:disabled){background:var(--accent);color:#15190e}
+.workflow-nav button:disabled{color:#646b58}
+.workflow-roles{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.workflow-roles article{background:#191b16;padding:24px 28px}
+.workflow-roles h3{font-size:23px;margin:9px 0 11px}
+.workflow-roles p{font-size:14px;color:var(--muted)}
+.reuse-heading{margin-top:68px;margin-bottom:20px}
+.reuse-heading h3{font-size:clamp(25px,3vw,37px);margin-bottom:10px}
+.reuse-heading p{color:#b0b4a1}
+.workflow-assets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.workflow-assets article{display:flex;flex-direction:column;align-items:start;gap:12px;background:#171a14;padding:20px;min-width:0}
+.workflow-assets article>.mono{color:var(--accent);font-size:10px;overflow-wrap:anywhere;letter-spacing:0}
+.workflow-assets h4{font-size:19px}
+.workflow-assets p{color:#b9bcae;font-size:13px;flex:auto;line-height:1.7}
+.workflow-assets .text-link{font-size:12px}
+.skill-structure{margin-top:26px;display:grid;gap:18px;border:1px solid var(--line);padding:26px;background:#1c2117}
+.skill-structure h3{font-size:25px;margin-top:8px}
+.skill-structure ol{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:0;margin:0;counter-reset:skillstage}
+.skill-structure li{counter-increment:skillstage;display:flex;flex-direction:column;gap:6px;background:#2c3324;padding:10px 8px;color:#dde1cf;font-size:12px;line-height:1.4;min-height:54px}
+.skill-structure li:before{content:counter(skillstage,decimal-leading-zero);font:10px Consolas,monospace;color:var(--accent)}
+.skill-structure>p{font-size:14px;color:#bfc3ae}
+@media(min-width:900px) and (max-height:740px){.hero-caption{right:max(var(--pad),174px)}.hero-play{width:35px;height:35px}.stage-info #project-summary{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+@media(max-width:899px){
+  .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workflow-heading{flex-direction:column;align-items:start;gap:12px;margin-bottom:23px}
+  .workflow-heading p{max-width:650px}
+  .workflow-layout{grid-template-columns:1fr;gap:12px}
+  .workflow-steps{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,1fr)}
+  .workflow-step{border-right:1px solid var(--line);padding:11px;gap:6px;min-height:57px}
+  .workflow-step strong{font-size:13px}
+  .workflow-step:nth-child(3n){border-right:0}
+  .workflow-step:nth-child(n+4){border-bottom:0}
+  .workflow-panel{padding:25px;min-height:0}
+  .workflow-assets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skill-structure ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:var(--header) var(--pad) 47px;isolation:isolate}
+  .hero-visual{position:relative;inset:auto;height:clamp(255px,45svh,410px);margin:0 calc(-1*var(--pad));width:calc(100% + 2*var(--pad));background:#090b09;z-index:-1}
+  .hero-visual video{height:100%;object-fit:contain;object-position:center;transform:none}
+  .hero:before{background:none;display:none}
+  .hero-content{width:100%;margin-top:16px!important;padding-top:0}
+  .hero h1{font-size:clamp(43px,10.5vw,63px)}
+  .hero-content .eyebrow{margin-bottom:7px}
+  .hero-description{margin-top:10px;font-size:13px;line-height:1.55}
+  .hero-actions{margin-top:13px;gap:13px}
+  .hero-caption{position:relative;right:auto;bottom:auto;margin-top:20px;align-self:start;gap:10px;text-align:left}
+  .hero-caption>div{text-align:left}
+  .hero-caption span:first-child{font-size:13px}
+  .scroll-cue{display:none}
+  .hero-play{width:35px;height:35px}
+  .site-header nav{gap:9px}
+  .project-steps{overflow-x:auto;min-width:0}
+  .stage-helper{gap:3px}
+  .case-overview,.case-results,.case-steps{grid-template-columns:1fr}
+  .case-overview article,.case-results article{padding:17px}
+  .case-steps li{padding:15px 14px 15px 44px}
+  .case-overview p,.case-results p,.case-steps p{font-size:13px}
+  .case-feature{margin:12px 0 23px;min-height:0}
+  .workflow-tracks{gap:5px}
+  .workflow-tracks button{font-size:12px;padding:8px 10px;min-height:41px}
+  .workflow-step{flex-direction:column;align-items:flex-start;padding:9px;min-height:59px;gap:4px}
+  .workflow-step strong{font-size:12px}
+  .workflow-panel{padding:19px}
+  .workflow-action,.workflow-panel dd{font-size:13px}
+  .workflow-roles{grid-template-columns:1fr}
+  .workflow-roles article{padding:20px}
+  .workflow-assets article{padding:15px 12px;gap:8px}
+  .workflow-assets h4{font-size:17px}
+  .workflow-assets p{font-size:12px}
+  .reuse-heading{margin-top:45px}
+  .skill-structure{padding:17px}
+  .skill-structure ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){.site-header .wordmark{font-size:18px}.site-header nav{gap:7px;font-size:10px}.hero-actions{gap:10px}.guide-choices button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.hero-visual video{transform:none}}
+.intro-stage video{object-fit:contain;object-position:center;background:#090a09}
+.guide-visual video{height:100%;width:100%;object-fit:contain;background:#10110f;border:1px solid #5b654438;display:block}
+.guide-visual video[hidden],.guide-visual img[hidden]{display:none}
+.guide-visual.is-reacting video{animation:reactPose .45s ease both}
+@media(min-width:900px){.hero-visual video{object-position:right center}}
+@media(max-width:600px){.intro-stage video{object-fit:contain;object-position:center top}.intro-shade{background:linear-gradient(0deg,#11110ff0 0%,#11110fb8 29%,transparent 68%),linear-gradient(180deg,#11110fb0,transparent 23%)}}
+/* iOS Safari: safe areas, inline media fallback, and stable viewport sizing. */
+:root{--header:calc(72px + env(safe-area-inset-top,0px))}
+.site-header{padding-top:env(safe-area-inset-top,0px)}
+.intro-stage{height:100vh;height:100svh}
+.intro-header{top:max(28px,calc(env(safe-area-inset-top,0px) + 10px))}
+.stage-play{position:absolute;left:45%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;display:grid;place-items:center;border:1px solid #dfe6cba8;border-radius:50%;background:#15180dbf;color:var(--paper);font-size:23px;z-index:2}
+.stage-play[hidden]{display:none}
+.stage-play:hover{background:var(--accent);color:#16190d}
+.dialog-fallback[open]{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:21;max-height:90vh}
+body.dialog-open:has(.dialog-fallback[open])::before{content:"";position:fixed;inset:0;background:#090a08da;z-index:20}
+@supports(overflow:clip){body{overflow-x:clip}body.dialog-open{overflow:hidden}}
+@media(max-width:899px){:root{--header:calc(66px + env(safe-area-inset-top,0px))}}
+@media(max-width:600px){
+ :root{--header:calc(58px + env(safe-area-inset-top,0px));--pad:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+ .stage-play{left:50%;width:48px;height:48px}
+ .intro-header{top:max(19px,calc(env(safe-area-inset-top,0px) + 8px))}
+}
+body.dialog-open.compat-dialog::before{content:"";position:fixed;inset:0;background:#090a08da;z-index:20}
+.stage-visual:not(.has-next) .stage-play{left:50%}
+/* Designer profile and project video playlists */
+.profile-background{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start;gap:clamp(20px,3vw,48px);margin-top:42px}
+.education-panel,.career-panel{background:#191c16;border:1px solid var(--line);padding:clamp(20px,3vw,32px)}
+.education-panel h3{font-size:clamp(25px,2.4vw,36px);margin:14px 0 8px;line-height:1.3}
+.education-panel h3 span{color:var(--accent);font-size:13px;font-weight:500;letter-spacing:0;margin-left:8px}
+.education-major{font-size:14px;color:#dfe3d2;margin-bottom:12px}
+.education-panel>p:not(.eyebrow):not(.education-major){color:#aaa99f;font-size:14px;line-height:1.8}
+.education-awards{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.education-awards span{border:1px solid #49513e;color:#dbdfc8;padding:5px 9px;font-size:12px}
+.career-list{display:grid;margin-top:18px}
+.career-item{border-top:1px solid var(--line);padding:15px 0;position:relative}
+.career-item:last-child{padding-bottom:0}
+.career-item time{display:block;color:var(--accent);font:11px/1.5 Consolas,monospace;margin-bottom:7px}
+.career-item h3{font-size:20px;line-height:1.4;margin-bottom:7px;letter-spacing:-.03em}
+.career-item h3 span{display:inline-block;font-size:12px;color:#b9c3a6;font-weight:500;margin-left:7px;letter-spacing:0}
+.career-item p{color:#b4b6a9;font-size:13px;line-height:1.8}
+.case-feature{margin-bottom:13px}
+.case-video-switcher{margin-bottom:30px;border:1px solid #414a34;background:#1a1e16;padding:17px 19px}
+.case-video-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.case-video-bar h3{font-size:20px;letter-spacing:-.02em}
+.case-video-bar .mono{color:var(--accent)}
+.case-video-tabs{display:flex;flex-wrap:wrap;gap:7px}
+.case-video-tabs button{border:1px solid #4e573f;background:#20251a;color:#c5cbb4;font-size:12px;min-height:40px;padding:8px 11px;text-align:left;overflow-wrap:anywhere;max-width:100%}
+.case-video-tabs button.active,.case-video-tabs button:hover{border-color:var(--accent);background:var(--accent);color:#171a10}
+.case-video-controls{display:flex;justify-content:flex-end;gap:7px;margin-top:12px}
+.case-video-controls button{border:1px solid #4e573f;color:var(--accent);background:transparent;min-width:42px;min-height:42px;font-size:20px;line-height:1}
+.case-video-controls button:disabled{opacity:.42}
+.case-video-controls button:hover:not(:disabled){background:var(--accent);color:#15190e}
+.case-gallery-heading[hidden]{display:none}
+.contact-email{grid-column:1/-1;border-top:1px solid var(--line)}
+.contact-qr{display:flex;align-items:center;gap:18px;margin-top:17px;max-width:520px;padding:15px;background:#1c2117;border:1px solid #49513c;text-align:left}
+.contact-qr img{width:clamp(130px,17vw,224px);height:auto;object-fit:contain;flex:none;border-radius:4px;background:white}
+.contact-qr strong{display:block;font-size:17px;color:var(--paper);margin:0 0 8px}
+.contact-qr span{font-size:12px;color:#bec4ad;line-height:1.7;display:block}
+.contact-qr:hover{border-color:var(--accent)}
+@media(max-width:899px){.profile-background{grid-template-columns:1fr;gap:14px;margin-top:30px}.education-panel,.career-panel{padding:21px}}
+@media(max-width:600px){
+  .profile-background{margin-top:25px}
+  .education-panel,.career-panel{padding:18px}
+  .career-item h3{font-size:17px}.career-item h3 span{display:block;margin-left:0;margin-top:2px}
+  .case-video-switcher{padding:14px 12px;margin-bottom:22px}
+  .case-video-bar h3{font-size:18px}
+  .case-video-tabs button{min-height:43px;font-size:11px;padding:7px 9px}
+  .contact-qr{flex-direction:column;align-items:center;text-align:center;padding:16px;max-width:100%}
+  .contact-qr img{width:min(230px,100%)}
+}
+
+/* ===== 单页发布：开场浮层 ===== */
+body.intro-open{overflow:hidden}
+.intro-stage.intro-overlay{position:fixed;inset:0;z-index:1000;height:100vh;height:100svh;overflow:hidden}
+.intro-stage.is-leaving{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s ease}
+
+
+/* ===== 移动端 / iOS Safari 兼容增强 ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+a,button,[role="button"],input,textarea,select{touch-action:manipulation}
+dialog{-webkit-overflow-scrolling:touch}
+@supports(-webkit-touch-callout:none){
+  .intro-stage.intro-overlay{height:-webkit-fill-available}
+}
+@supports(height:100dvh){
+  .intro-stage.intro-overlay{height:100dvh}
+}
+@media(hover:none){
+  .primary:hover,.text-link:hover,.stage-next-preview:hover{transform:none}
+  .primary:active{background:#eefbc4}
+}
+
+/* ===== 手机端横屏体验：竖屏提示旋转，横屏采用横向布局 ===== */
+.rotate-device{display:none}
+.rotate-device .rotate-phone{width:56px;height:96px;border:2px solid #dce7b7;border-radius:13px;position:relative;box-sizing:border-box;animation:rotatePhone 2.4s ease-in-out infinite}
+.rotate-device .rotate-phone:before{content:"";position:absolute;left:50%;bottom:7px;width:15px;height:2px;border-radius:2px;background:#dce7b7;transform:translateX(-50%)}
+.rotate-device .rotate-title{font:600 20px/1.4 "Noto Serif SC","Songti SC",serif;color:#edf1df;letter-spacing:.04em;margin:24px 0 6px}
+.rotate-device .rotate-sub{font-size:12px;line-height:1.7;color:#aeb69d;max-width:270px}
+@keyframes rotatePhone{0%,22%{transform:rotate(0deg)}58%,100%{transform:rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.rotate-device .rotate-phone{animation:none;transform:rotate(90deg)}}
+
+@media (hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:900px){
+  html,body{overflow:hidden!important}
+  .rotate-device{display:flex;position:fixed;inset:0;z-index:3000;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px;background:radial-gradient(ellipse at 50% 36%,#2c3224 0%,#171a14 52%,#10110f 100%);color:#edf1df}
+}
+
+@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-width:950px){
+  :root{--header:calc(54px + env(safe-area-inset-top,0px));--pad:max(24px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+  .site-header{height:var(--header);grid-template-columns:auto 1fr auto;gap:16px;padding-inline:var(--pad)}
+  .wordmark{font-size:21px}
+  .site-header nav{justify-content:center;gap:18px;font-size:12px}
+  .site-header nav a{min-height:38px}
+  .header-guide{display:flex;padding:7px 10px;font-size:11px}
+  .section{padding-block:48px}
+  .section-label{margin-bottom:24px}
+  .hero{height:100svh;min-height:0;align-items:center;padding-top:calc(var(--header) + 8px);padding-bottom:24px}
+  .hero-content{width:62%;max-width:620px;margin-top:0}
+  .hero h1{font-size:clamp(42px,7.2vw,68px)}
+  .hero-description{margin-top:14px;font-size:13px;line-height:1.65;max-width:430px}
+  .hero-actions{margin-top:16px;gap:16px}
+  .hero-actions .primary{min-height:40px;padding:8px 12px;font-size:12px}
+  .hero-direct{font-size:12px;padding:7px 0}
+  .hero-caption{bottom:14px;right:var(--pad)}
+  .scroll-cue{display:none}
+  .about-layout{grid-template-columns:minmax(220px,.78fr) minmax(0,1.22fr);gap:26px;align-items:center}
+  .profile-frame{height:min(58vh,360px)}
+  .about-content h2{font-size:clamp(34px,5vw,52px)}
+  .stats{padding:14px 0;margin:18px 0}
+  .stats strong{font-size:34px}
+  .works-intro{padding-bottom:22px}
+  .works-heading{flex-direction:row;align-items:flex-end;gap:18px}
+  .stage-layout{grid-template-columns:minmax(0,.78fr) minmax(0,1.62fr);gap:18px}
+  .stage-visual{grid-row:auto;height:auto;min-height:0}
+  .work-stage{min-height:0;padding:12px 0 10px;gap:12px}
+  .stage-info h3{font-size:clamp(28px,4.6vw,44px)}
+  .stage-info{padding-bottom:0}
+  #project-summary{margin:8px 0 12px;font-size:12px}
+  .stage-media{padding:7px}
+  .project-index{padding-top:26px}
+  .project-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px}
+  .skills-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px}
+  .skill-detail{min-height:210px;padding:18px 6px 15px 18px;grid-template-columns:minmax(0,1fr) minmax(120px,.7fr)}
+  .skill-figure{height:210px}
+  .contact-layout{grid-template-columns:minmax(0,1fr) minmax(140px,.36fr);gap:18px}
+  .contact-links{grid-template-columns:1fr}
+  .farewell img{height:min(58vh,330px)}
+  .site-footer{padding-bottom:52px}
+  .guide-dialog{width:min(860px,92vw);max-height:calc(100svh - 20px);padding:18px 22px}
+  .guide-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;min-height:0}
+  .guide-visual{height:min(64svh,320px);min-height:0}
+  .guide-conversation{padding:4px 20px 4px 0}
+  .guide-conversation h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+  .guide-choices button{min-height:38px;padding:8px 10px;font-size:12px}
+  .intro-content{margin-bottom:54px}
+  .intro-content h1{font-size:clamp(46px,8vw,78px)}
+  .intro-header{top:calc(14px + env(safe-area-inset-top,0px))}
+  .intro-footer{bottom:16px}
+  .floating-guide{bottom:max(10px,env(safe-area-inset-bottom));right:max(10px,env(safe-area-inset-right))}
+}
+
+</style>
+</head>
+<body class="portfolio intro-open">
+<div class="rotate-device" id="rotate-device" role="status" aria-label="请将手机横屏观看">
+  <div class="rotate-phone" aria-hidden="true"></div>
+  <p class="rotate-title">请将手机横屏观看</p>
+  <p class="rotate-sub">横屏后会以横向画面展示作品与视频</p>
+</div>
+
+<header class="site-header">
+  <a class="wordmark" href="./" aria-label="返回开场">小意<span>.</span></a>
+  <nav aria-label="章节导航">
+    <a href="#about">关于</a><a href="#works">作品</a><a href="#workflow">流程</a><a href="#skills">能力</a><a href="#contact">联系 <span>↗</span></a>
+  </nav>
+  <button type="button" class="header-guide" data-open-guide><span class="guide-dot"></span> 小意向导</button>
+</header>
+
+<main>
+  <section class="hero" id="top" aria-label="作品集首页">
+    <div class="hero-visual"><video webkit-playsinline id="hero-video" src="作品集/运动鞋/创意广告/《城市由你定义》.mp4" data-desktop="作品集/运动鞋/创意广告/《城市由你定义》.mp4" data-mobile="作品集/运动鞋/创意广告/61128265-1a63-4818-820a-80925f70219a.mp4" autoplay muted loop playsinline preload="auto" aria-label="VOLT DISTRICT 运动鞋 AI 创意广告"></video></div>
+    <div class="hero-content">
+      <p class="eyebrow"><span class="guide-dot"></span> AI VISUAL DESIGNER</p>
+      <h1><span>想象，</span><span>即是现实<span class="accent">。</span></span></h1>
+      <p class="hero-description">我是戴钥。以 AI 为创作工具，将想象转化为有叙事、有质感、可交付的视觉内容。</p>
+      <div class="hero-actions">
+        <button class="primary" type="button" data-open-guide>跟小意探索 <span>↗</span></button>
+        <a class="hero-direct" href="#works">直接浏览作品 <span>↓</span></a>
+      </div>
+    </div>
+    <div class="hero-caption"><button type="button" class="hero-play" id="hero-play" aria-label="暂停首页视频">Ⅱ</button><div><span>VOLT DISTRICT</span><span>AI 创意广告 / 2026</span></div></div>
+    <a href="#about" class="scroll-cue" aria-label="向下滚动"><i></i><span>SCROLL TO EXPLORE</span></a>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="section-label"><span>ABOUT ME</span><span>AI CONTENT CREATOR / VISUAL DESIGNER</span></div>
+    <div class="about-layout">
+      <figure class="profile-visual">
+        <div class="profile-frame"><img id="portrait-image" src="作品集IP形象/静态姿势/02_挥手欢迎.png" alt="小意挥手欢迎" loading="lazy"></div>
+        <figcaption><span>原创 IP / 小意</span><button id="portrait-toggle" type="button" aria-pressed="false">查看角色三视图 <span>↗</span></button></figcaption>
+      </figure>
+      <div class="about-content">
+        <h2>我是戴钥<span class="accent">.</span></h2>
+        <p class="intro-line">AI 视觉设计师 · 本科绘画专业 · 国画与数字插画</p>
+        <p>毕业于安徽艺术学院绘画专业，具备国画构图、线条、色彩及视觉叙事基础。现专注 AI 漫剧、品牌视觉与 AI 电商创作，熟练使用可灵、即梦、Seedance、Liblib、Photoshop、Illustrator 和剪映，能够完成分镜拆解、视觉设定、提示词撰写、生成、精修及成片交付。</p>
+        <div class="stats"><div><strong>02</strong><small>红果已上线作品</small></div><div><strong>04</strong><small>AI 电商品类</small></div><div><strong>04</strong><small>视觉实践领域</small></div></div>
+        <div class="experience"><span class="mono">PROJECT HIGHLIGHTS</span><h3>AI 漫剧与商业视觉</h3><p>参与《岳飞传》《弥天记》《班超传》《宠物沟通师》等 AI 漫剧；《穷酸妹妹》《晚星曾为你闪耀》已在红果平台上线。独立完成美妆、护手霜、运动鞋与户外跨境四个品类的成套 AI 品牌视觉。</p></div>
+        <div class="about-links"><a href="#works" class="text-link">看看我的作品 ↗</a><a href="#contact" class="text-link">联系我 ↗</a></div>
+      </div>
+    </div>
+      <div class="profile-background">
+      <article class="education-panel">
+        <p class="eyebrow">EDUCATION / 学历背景</p>
+        <h3>安徽艺术学院 <span>本科</span></h3>
+        <p class="education-major">绘画专业 · 国画与数字插画</p>
+        <p>主修花鸟、山水、人物、书法、国画技法与创作、中西方美术史、艺术解剖与透视、非遗概论、策展及数字插画艺术。</p>
+        <div class="education-awards"><span>一等奖学金</span><span>三好学生</span><span>校级优秀毕业生</span><span>省级优秀毕业生</span></div>
+      </article>
+      <article class="career-panel">
+        <p class="eyebrow">WORK EXPERIENCE / 工作经历</p>
+        <div class="career-list">
+          <div class="career-item"><time>2026.04.07 — 2026.12.04</time><h3>立讴焕觉科技有限公司 <span>AIGC 视觉设计师</span></h3><p>参与古装历史、玄幻、悬疑、萌宠、情感及海外题材 AI 漫剧生成与后期合成，并参与杭州大运河文旅、美食宣传及女儿城少数民族写真小程序 AI 界面设计。独立完成四类 AI 品牌视觉。</p></div>
+          <div class="career-item"><time>2024.03 — 2026.01</time><h3>春日青美术馆 <span>美术老师</span></h3><p>负责儿童美育内容研发与策展落地，设计分龄艺术课程、工作坊流程与亲子导览脚本；策划儿童参与式展览，组织作品征集、共创布展与现场讲解。</p></div>
+          <div class="career-item"><time>2019.10</time><h3>合肥铁路 <span>海报设计实习生</span></h3><p>负责铁路客运、安全宣传海报的视觉排版与元素创作，运用 PS/AI 处理素材，参与短视频视觉、剪辑及字幕排版。</p></div>
+        </div>
+      </article>
+    </div>
+</section>
+
+  <section class="works" id="works">
+    <div class="works-intro section">
+      <div class="section-label"><span>SELECTED WORKS</span><span>品牌 / 电商 / 影像</span></div>
+      <div class="works-heading"><h2>从创意构想到<br>完整视觉交付<span class="accent">。</span></h2><p>四个 AI 电商品牌与四部 AI 漫剧。用视频了解最终效果，再进入案例查看从需求、生成到交付和复用的完整过程。</p></div>
+    </div>
+    <div id="work-track" class="work-track">
+      <div id="work-stage" class="work-stage">
+        <div class="stage-header">
+          <div class="filter" aria-label="作品筛选"><button type="button" data-filter="all" class="active" aria-pressed="true">全部作品</button><button type="button" data-filter="commercial" aria-pressed="false">商业视觉</button><button type="button" data-filter="film" aria-pressed="false">AI 影像</button></div>
+          <span class="stage-index mono" id="project-count" aria-live="polite">01 / 08</span>
+        </div>
+        <div class="stage-layout">
+          <div class="stage-info">
+            <div id="project-category" class="stage-category mono"></div>
+            <h3 id="project-title"></h3>
+            <p id="project-subtitle"></p>
+            <p id="project-summary"></p>
+            <button type="button" class="primary case-link" id="open-case">查看完整案例 <span>↗</span></button>
+            <div class="stage-navigation"><button type="button" id="previous-project" aria-label="上一件作品">←</button><button type="button" id="next-project" aria-label="下一件作品">→</button></div>
+          </div>
+          <div class="stage-visual" id="stage-visual" tabindex="0" aria-label="项目视觉舞台，可使用左右方向键切换作品">
+            <div class="stage-media" id="stage-media" data-commercial-reel="网站素材/商业视觉精选.mp4"></div><button class="stage-next-preview" id="stage-next-preview" type="button" aria-label="查看下一件作品"><span>NEXT ↗</span><div id="next-preview-media"></div><strong id="next-preview-title"></strong></button>
+            <button class="stage-open" id="stage-open" type="button" aria-label="打开当前作品详细案例">↗</button><button class="stage-play" id="stage-play" type="button" aria-label="播放项目预览" hidden>▶</button>
+            <button type="button" class="visual-index mono" id="visual-index" aria-label="切换当前项目的视觉画面"></button>
+          </div>
+        </div>
+        <div class="stage-footer">
+          <div id="project-steps" class="project-steps" aria-label="项目导航"></div>
+          <button class="stage-helper" type="button" data-open-guide aria-label="与小意互动"><img id="stage-pose" src="作品集IP形象/静态姿势/03_向左指引.png" alt=""><span>想看什么？<small>问问小意 ↗</small></span></button>
+        </div>
+        <div class="stage-progress" aria-hidden="true"><i id="stage-progress"></i></div>
+      </div>
+    </div>
+    <div class="section project-index">
+      <div class="project-index-head"><h3>视频作品索引</h3><span class="mono">ALL PROJECTS</span></div>
+      <div id="project-grid" class="project-grid"></div>
+    </div>
+  </section>
+
+  <section class="section workflow" id="workflow">
+    <div class="section-label"><span>PROJECT WORKFLOW</span><span>需求 / 设定 / 生成 / 精修 / 交付 / 复用</span></div>
+    <div class="workflow-heading"><h2>从需求出发，<br>到可复用的成果<span class="accent">。</span></h2><p>我的制作流程贯穿 AI 品牌视觉和 AI 漫剧两条创作线，逐项对齐实际作品与交付文件。</p></div>
+    <div class="workflow-tracks" role="tablist" aria-label="制作流程方向">
+      <button type="button" role="tab" class="active" aria-selected="true" data-flow="unified" aria-controls="workflow-panel">统一六阶段</button>
+      <button type="button" role="tab" aria-selected="false" data-flow="commercial" aria-controls="workflow-panel">AI 品牌视觉</button>
+      <button type="button" role="tab" aria-selected="false" data-flow="film" aria-controls="workflow-panel">AI 漫剧</button>
+    </div>
+    <p id="workflow-intro" class="workflow-intro"></p>
+    <div class="workflow-layout">
+      <div id="workflow-steps" class="workflow-steps" aria-label="制作阶段"></div>
+      <article id="workflow-panel" class="workflow-panel" role="tabpanel" tabindex="0">
+        <p id="workflow-number" class="mono"></p>
+        <h3 id="workflow-title"></h3>
+        <p id="workflow-action" class="workflow-action"></p>
+        <dl><div><dt>阶段产出</dt><dd id="workflow-output"></dd></div><div><dt>实际作品对应</dt><dd id="workflow-evidence"></dd></div></dl>
+        <button id="workflow-case" type="button" class="text-link">查看对应案例 <span>↗</span></button>
+        <div class="workflow-nav"><button id="workflow-prev" type="button" aria-label="上一个阶段">←</button><button id="workflow-next" type="button" aria-label="下一个阶段">→</button></div>
+      </article>
+    </div>
+    <div class="workflow-roles">
+      <article><span class="eyebrow">独立制作</span><h3>AI 品牌视觉</h3><p>独立完成产品资料、视觉设定、提示词撰写、生成筛选、精修、版式整合和视频交付。按品牌调性及平台规范组织成套物料。</p></article>
+      <article><span class="eyebrow">团队协作</span><h3>AI 漫剧</h3><p>与项目团队对齐剧本、分镜、角色、场景和审片要求，参与视觉生成、画面优化与后期合成，配合排期和反馈完成版本交付。</p></article>
+    </div>
+    <div class="reuse-heading"><h3>让有效的方法留下来</h3><p>复盘阶段将有价值的参考、规范、版式、镜头和检查标准整理成可复用资产。</p></div>
+    <div id="workflow-assets" class="workflow-assets"></div>
+    <div class="skill-structure"><div><p class="eyebrow">REUSABLE SKILL</p><h3>通用 Skill 的结构</h3></div><ol id="skill-structure"></ol><p>下一项目替换剧本或产品资料、品牌调性与平台规格，即可沿用已验证的步骤、模板和质检方法，在交付后继续更新资产库。</p></div>
+  </section>
+  <section class="section skills" id="skills">
+    <div class="section-label"><span>EXPERTISE</span><span>IDEA → IMAGE → DELIVERY</span></div>
+    <h2>把创意变成<br>可见的结果<span class="accent">。</span></h2>
+    <div class="skills-layout">
+      <div class="skill-list" role="tablist" aria-label="创作能力">
+        <button type="button" class="skill-tab active" role="tab" aria-selected="true" aria-controls="skill-detail" data-skill="0"><span>01</span><strong>AI 视觉生成</strong><span>↗</span></button>
+        <button type="button" class="skill-tab" role="tab" aria-selected="false" aria-controls="skill-detail" data-skill="1"><span>02</span><strong>商业视觉设计</strong><span>↗</span></button>
+        <button type="button" class="skill-tab" role="tab" aria-selected="false" aria-controls="skill-detail" data-skill="2"><span>03</span><strong>视觉后期与成片</strong><span>↗</span></button>
+        <button type="button" class="skill-tab" role="tab" aria-selected="false" aria-controls="skill-detail" data-skill="3"><span>04</span><strong>工作流与协作</strong><span>↗</span></button>
+      </div>
+      <div class="skill-detail" id="skill-detail" role="tabpanel" tabindex="0">
+        <div class="skill-copy"><p class="eyebrow" id="skill-label">GENERATION</p><h3 id="skill-title">让创意拥有形状</h3><p id="skill-description">围绕题材进行视觉设定、提示词设计、模型选择与多模型协同，精准控制画面风格，保持系列视觉一致。</p><span class="mono skill-tools" id="skill-tools">文本 / 图像 / 视频生成</span></div>
+        <div class="skill-figure"><img id="skill-pose" src="作品集IP形象/静态姿势/06_思考姿态.png" alt="小意 · 思考姿态" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="section-label"><span>CONTACT</span><span>LET'S CREATE TOGETHER</span></div>
+    <div class="contact-layout">
+      <div class="contact-content"><h2>下一次想象，<br>从这里开始<span class="accent">。</span></h2><p>期待与你一起创作新的故事。</p>
+      <div class="contact-links"><a href="tel:13695641776"><span>PHONE</span><strong>136 9564 1776</strong><b>↗</b></a><button id="copy-wechat" type="button"><span>WECHAT</span><strong>DY15555151272</strong><b>⧉</b></button><a class="contact-email" href="mailto:3139427130@qq.com"><span>EMAIL</span><strong>3139427130@qq.com</strong><b>↗</b></a></div><p id="copy-status" role="status"></p><a class="contact-qr" href="2ec83bbe69301049ef9d81a448d73909.jpg" target="_blank" rel="noopener"><img src="2ec83bbe69301049ef9d81a448d73909.jpg" alt="戴钥的微信二维码，扫码添加好友" loading="lazy"><div><strong>微信扫码联系</strong><span>点击查看原始二维码，手机端可长按保存。</span></div></a></div>
+      <a href="#top" class="farewell" aria-label="小意挥手告别，返回首页"><img src="作品集IP形象/静态姿势/07_挥手告别.png" alt="小意挥手告别" loading="lazy"><span>下次见！ ↑</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><a href="./" class="wordmark">小意<span>.</span></a><span class="mono">© 2026 · AIGC VISUAL PORTFOLIO</span><a href="#top">返回顶部 ↑</a></footer>
+
+<button type="button" id="floating-guide" class="floating-guide" data-open-guide aria-label="打开小意互动向导"><img src="作品集IP形象/静态姿势/02_挥手欢迎.png" alt=""><span><strong>小意</strong><small id="guide-hint">带你探索作品集</small></span><b>↗</b></button>
+
+<dialog id="guide-dialog" class="guide-dialog" aria-labelledby="guide-title">
+  <button class="guide-close close-button" aria-label="关闭向导" type="button">×</button>
+  <div class="guide-layout">
+    <div class="guide-visual"><div class="guide-orbit"></div><img id="guide-pose" src="作品集IP形象/静态姿势/02_挥手欢迎.png" alt="小意挥手" loading="lazy"><video webkit-playsinline id="guide-action" data-idle="IP动作/36bac9eb-2337-4c9a-b580-bdca6a584cf4 (1).mp4" data-point="IP动作/bd88a294-1696-4fc7-84f8-46748c3e82df.mp4" muted loop playsinline preload="none" aria-label="小意动作视频" hidden></video></div>
+    <div class="guide-conversation">
+      <p class="eyebrow"><span class="guide-dot"></span> 小意 · 作品集向导</p>
+      <h2 id="guide-title">嘿，<br>很高兴见到你<span class="accent">。</span></h2>
+      <p id="guide-message" aria-live="polite">你想先看看我的哪一类创作？</p>
+      <div class="guide-choices" id="guide-choices">
+        <button type="button" data-destination="commercial">我想看品牌和电商视觉 <span>↗</span></button>
+        <button type="button" data-destination="film">我想看 AI 漫剧和影像 <span>↗</span></button>
+        <button type="button" data-destination="about">我想认识设计师 <span>↗</span></button><button type="button" data-destination="workflow">我想了解项目制作流程 <span>↗</span></button>
+        <button type="button" data-destination="contact">我有合作想聊聊 <span>↗</span></button>
+      </div>
+      <p class="guide-response" id="guide-response" role="status"></p>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="detail" class="detail-dialog" aria-labelledby="detail-title">
+  <div class="detail-header"><div><p class="eyebrow" id="detail-type"></p><h2 id="detail-title"></h2><p id="detail-desc" class="detail-desc"></p></div><button class="close-detail close-button" aria-label="关闭项目" type="button">×</button></div>
+  <div id="case-feature" class="case-feature"></div><div id="case-video-switcher" class="case-video-switcher" aria-label="项目广告与创意视频"></div><div id="case-story" class="case-story"></div><h3 class="case-gallery-heading">项目交付与作品文件</h3><div id="gallery"></div>
+</dialog>
+<section class="intro-stage intro-overlay intro-v2" aria-label="开场">
+  <video webkit-playsinline id="opening" src="作品集IP形象/12月22日.mp4" data-desktop="作品集IP形象/12月22日.mp4" data-mobile="IP动作/36bac9eb-2337-4c9a-b580-bdca6a584cf4 (1).mp4" autoplay muted loop playsinline preload="auto" aria-label="小意个人IP开场影像"></video>
+  <div class="intro-shade"></div>
+  <header class="intro-header"><a class="wordmark" href="./"><span class="mark">◈</span> 小意<span class="accent">.</span></a><span class="mono">AIGC / VISUAL PORTFOLIO</span></header>
+  <div class="intro-content"><div class="mono intro-kicker"><span class="signal"></span> AIGC VISUAL PORTFOLIO</div><h1>你好，<br>我是<span>戴钥。</span></h1><p>小意 · AI 视觉设计师作品集</p><a class="primary" id="enter-portfolio" href="#top">打开我的世界 <span>↗</span></a></div>
+  <footer class="intro-footer"><span class="mono">AIGC PORTFOLIO · 2026</span><div class="video-controls"><button id="play-toggle" class="sound" type="button" aria-label="暂停视频">Ⅱ</button><button id="sound" class="sound" type="button" aria-pressed="false">静音 <span>◖))</span></button></div><div class="video-progress" aria-hidden="true"><span id="video-progress"></span></div></footer>
+</section>
+<script>
+/* Native dialogs are present in modern Safari. Keep an accessible overlay for older iOS releases. */
+for (const dialog of document.querySelectorAll('dialog')) {
+  if (typeof dialog.showModal === 'function') continue;
+  dialog.classList.add('dialog-fallback');
+  if (!('open' in dialog)) {
+    Object.defineProperty(dialog,'open',{get:()=>dialog.hasAttribute('open')});
+  }
+  dialog.showModal = () => {
+    dialog.setAttribute('open','');
+    document.body.classList.add('compat-dialog');
+    dialog.setAttribute('role','dialog');
+    dialog.setAttribute('aria-modal','true');
+    dialog.querySelector('button')?.focus();
+  };
+  dialog.close = value => {
+    if (!dialog.open) return;
+    dialog.returnValue = value || '';
+    dialog.removeAttribute('open');
+    document.body.classList.remove('compat-dialog');
+    dialog.dispatchEvent(new Event('close'));
+  };
+  dialog.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){event.preventDefault();dialog.close();}
+  });
+}
+
+
+</script>
+<script>
+const projects = [
+  {
+    "description": "围绕运动鞋三款配色建立品牌视觉系统，完成商业摄影、运动模特大片、品牌海报、电商主图及详情页，并拓展为创意广告影像。",
+    "subtitle": "运动鞋品牌视觉 / 电商 / 创意广告",
+    "id": "volt",
+    "title": "VOLT DISTRICT",
+    "category": "commercial",
+    "cover": "作品集/运动鞋/创意广告/《城市由你定义》.mp4",
+    "groups": [
+      {
+        "title": "品牌包装与视觉规范",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/品牌包装与视觉规范/01_品牌包装与视觉规范.jpg",
+            "name": "01_品牌包装与视觉规范",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/品牌包装与视觉规范/02_品牌包装系统.jpg",
+            "name": "02_品牌包装系统",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/品牌包装与视觉规范/03_三款配色规范.jpg",
+            "name": "03_三款配色规范",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/品牌包装与视觉规范/04_标识与品牌应用.jpg",
+            "name": "04_标识与品牌应用",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "商业产品摄影",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/商业产品摄影/05_商业摄影_暗夜疾行_成对版.jpg",
+            "name": "05_商业摄影_暗夜疾行_成对版",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/商业产品摄影/06_商业摄影_冰域穿行.jpg",
+            "name": "06_商业摄影_冰域穿行",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/商业产品摄影/07_商业摄影_粉色脉冲.jpg",
+            "name": "07_商业摄影_粉色脉冲",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/商业产品摄影/08_商业摄影_三款系列合照.jpg",
+            "name": "08_商业摄影_三款系列合照",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "产品微距摄影",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/产品微距摄影/15_微距摄影_鞋面网布.jpg",
+            "name": "15_微距摄影_鞋面网布",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/产品微距摄影/16_微距摄影_金属银拼接.jpg",
+            "name": "16_微距摄影_金属银拼接",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/产品微距摄影/17_微距摄影_立体鞋底.jpg",
+            "name": "17_微距摄影_立体鞋底",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/产品微距摄影/18_微距摄影_鞋带与缝线.jpg",
+            "name": "18_微距摄影_鞋带与缝线",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "运动模特商业大片",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/运动模特商业大片/09_运动模特_都市夜跑.jpg",
+            "name": "09_运动模特_都市夜跑",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/运动模特商业大片/10_运动模特_冰域晨跑.jpg",
+            "name": "10_运动模特_冰域晨跑",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/运动模特商业大片/11_运动模特_粉色街头.jpg",
+            "name": "11_运动模特_粉色街头",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/运动模特商业大片/12_运动模特_城市通勤.jpg",
+            "name": "12_运动模特_城市通勤",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/运动模特商业大片/13_运动模特_起跑准备.jpg",
+            "name": "13_运动模特_起跑准备",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/运动模特商业大片/14_运动模特_上脚特写.jpg",
+            "name": "14_运动模特_上脚特写",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "品牌系列海报",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/品牌系列海报/24_品牌海报_突破每一步.jpg",
+            "name": "24_品牌海报_突破每一步",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/品牌系列海报/25_品牌海报_暗夜疾行.jpg",
+            "name": "25_品牌海报_暗夜疾行",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/品牌系列海报/26_品牌海报_冰域穿行.jpg",
+            "name": "26_品牌海报_冰域穿行",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/品牌系列海报/27_品牌海报_粉色脉冲.jpg",
+            "name": "27_品牌海报_粉色脉冲",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "电商主图",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/电商主图/19_电商主图_三款系列.jpg",
+            "name": "19_电商主图_三款系列",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/电商主图/20_电商主图_暗夜疾行.jpg",
+            "name": "20_电商主图_暗夜疾行",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/电商主图/21_电商主图_冰域穿行.jpg",
+            "name": "21_电商主图_冰域穿行",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/电商主图/22_电商主图_粉色脉冲.jpg",
+            "name": "22_电商主图_粉色脉冲",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/电商主图/23_电商主图_上脚展示.jpg",
+            "name": "23_电商主图_上脚展示",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "电商详情页",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/电商详情页/详情页/01_品牌首屏.jpg",
+            "name": "01_品牌首屏",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/电商详情页/详情页/02_三款配色.jpg",
+            "name": "02_三款配色",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/电商详情页/详情页/03_鞋身结构.jpg",
+            "name": "03_鞋身结构",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/电商详情页/详情页/04_鞋面材质.jpg",
+            "name": "04_鞋面材质",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/电商详情页/详情页/05_鞋底与工艺.jpg",
+            "name": "05_鞋底与工艺",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/电商详情页/详情页/06_运动场景.jpg",
+            "name": "06_运动场景",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/电商详情页/详情页/07_上脚与穿搭.jpg",
+            "name": "07_上脚与穿搭",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/电商详情页/详情页/08_产品信息与收尾.jpg",
+            "name": "08_产品信息与收尾",
+            "type": "image"
+          },
+          {
+            "tall": true,
+            "src": "作品集/运动鞋/电商详情页/VOLT_DISTRICT_电商详情页_8屏完整长图.jpg",
+            "name": "VOLT_DISTRICT_电商详情页_8屏完整长图",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "创意广告",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/创意广告/《城市由你定义》.mp4",
+            "name": "《城市由你定义》",
+            "type": "video"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/创意广告/1009c8b6-7b77-468d-b3b4-d4e90c909392.mp4",
+            "name": "1009c8b6-7b77-468d-b3b4-d4e90c909392",
+            "type": "video"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/创意广告/61128265-1a63-4818-820a-80925f70219a.mp4",
+            "name": "61128265-1a63-4818-820a-80925f70219a",
+            "type": "video"
+          },
+          {
+            "tall": false,
+            "src": "作品集/运动鞋/创意广告/VOLT DISTRICT运动鞋广告视频方案.mp4",
+            "name": "VOLT DISTRICT运动鞋广告视频方案",
+            "type": "video"
+          }
+        ]
+      }
+    ],
+    "previewVideos": [
+      {
+        "src": "作品集/运动鞋/创意广告/《城市由你定义》.mp4",
+        "name": "《城市由你定义》",
+        "type": "video"
+      },
+      {
+        "src": "作品集/运动鞋/创意广告/1009c8b6-7b77-468d-b3b4-d4e90c909392.mp4",
+        "name": "1009c8b6-7b77-468d-b3b4-d4e90c909392",
+        "type": "video"
+      },
+      {
+        "src": "作品集/运动鞋/创意广告/61128265-1a63-4818-820a-80925f70219a.mp4",
+        "name": "61128265-1a63-4818-820a-80925f70219a",
+        "type": "video"
+      },
+      {
+        "src": "作品集/运动鞋/创意广告/VOLT DISTRICT运动鞋广告视频方案.mp4",
+        "name": "VOLT DISTRICT运动鞋广告视频方案",
+        "type": "video"
+      }
+    ],
+    "production": {
+      "goal": "以运动鞋三款配色为核心，从品牌规范出发建立有统一视觉语言的运动场景与电商物料。",
+      "role": "独立完成 AI 品牌视觉全流程，包含视觉设定、生成、精修、版式整合和广告视频。",
+      "steps": [
+        [
+          "需求拆解",
+          "围绕三款配色和运动鞋品类明确运动场景、产品特点、品牌视觉及成套电商交付范围。"
+        ],
+        [
+          "视觉设定",
+          "建立暗夜疾行、冰域穿行、粉色脉冲三款配色和品牌包装规范，统一鞋身、标识与材质。"
+        ],
+        [
+          "资产生成",
+          "按商业产品摄影、鞋面与鞋底微距、都市夜跑、冰域晨跑、粉色街头等主题生成图像和广告片段。"
+        ],
+        [
+          "后期整合",
+          "统一鞋面与鞋底质感、色调及版式，整合系列海报、电商主图和八屏详情页。"
+        ],
+        [
+          "审核交付",
+          "检查三款鞋的外观还原、配色一致性、卖点信息及画面规格，输出海报、完整长图和四条广告。"
+        ],
+        [
+          "复盘复用",
+          "将配色规范、包装、产品参考、场景提示词和详情页版式沉淀为可迁移的运动品类资产。"
+        ]
+      ],
+      "deliverables": [
+        "品牌包装与规范 4 张",
+        "商业产品摄影 4 张",
+        "产品微距 4 张",
+        "运动模特大片 6 张",
+        "品牌海报 4 张",
+        "电商主图 5 张",
+        "8 屏详情页与完整长图",
+        "创意广告 4 条"
+      ],
+      "reuse": "三款配色、品牌包装规范、运动场景与详情页模板可以复用于后续运动产品视觉。"
+    }
+  },
+  {
+    "description": "以美妆人物肖像与产品质感为核心，呈现商业视觉、品牌海报、电商主图、详情页与品牌视觉影像。",
+    "subtitle": "美妆商业视觉 / 品牌 / 电商",
+    "id": "beauty",
+    "title": "玫瑰本色",
+    "category": "commercial",
+    "cover": "作品集/美妆/品牌视觉/59b6237d-50c6-4edc-a140-e8fdb8b45700.mp4",
+    "groups": [
+      {
+        "title": "美妆商业视觉图",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/美妆/美妆商业视觉图/01_人物产品主视觉_象牙白裙.jpg",
+            "name": "01_人物产品主视觉_象牙白裙",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/美妆商业视觉图/02_半身产品肖像.jpg",
+            "name": "02_半身产品肖像",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/美妆商业视觉图/03_面部美妆特写.jpg",
+            "name": "03_面部美妆特写",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/美妆商业视觉图/04_唇釉上妆.jpg",
+            "name": "04_唇釉上妆",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/美妆商业视觉图/05_广角产品前景.jpg",
+            "name": "05_广角产品前景",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/美妆商业视觉图/06_高机位倚靠肖像.jpg",
+            "name": "06_高机位倚靠肖像",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/美妆商业视觉图/07_正面品牌主视觉.jpg",
+            "name": "07_正面品牌主视觉",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/美妆商业视觉图/08_产品静物.jpg",
+            "name": "08_产品静物",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/美妆商业视觉图/09_质地与刷头特写.jpg",
+            "name": "09_质地与刷头特写",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "商业海报",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/美妆/商业海报/P01_奢华产品海报.jpg",
+            "name": "P01_奢华产品海报",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/商业海报/P02_时尚人物海报.jpg",
+            "name": "P02_时尚人物海报",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/商业海报/P03_色彩创意海报.jpg",
+            "name": "P03_色彩创意海报",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "品牌视觉",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/美妆/品牌视觉/30c1ee837b22ea8211db873dbc95b353_raw.mp4",
+            "name": "30c1ee837b22ea8211db873dbc95b353_raw",
+            "type": "video"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/品牌视觉/59b6237d-50c6-4edc-a140-e8fdb8b45700.mp4",
+            "name": "59b6237d-50c6-4edc-a140-e8fdb8b45700",
+            "type": "video"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/品牌视觉/5b372f786dd5c25e020b3ecef99238c2_raw.mp4",
+            "name": "5b372f786dd5c25e020b3ecef99238c2_raw",
+            "type": "video"
+          }
+        ]
+      },
+      {
+        "title": "电商主图",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/美妆/电商主图/01_电商主图_玫瑰本色.jpg",
+            "name": "01_电商主图_玫瑰本色",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/电商主图/02_主图_色号.jpg",
+            "name": "02_主图_色号",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/电商主图/03_主图_上唇.jpg",
+            "name": "03_主图_上唇",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/电商主图/04_主图_细节.jpg",
+            "name": "04_主图_细节",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/电商主图/05_主图_生活方式.jpg",
+            "name": "05_主图_生活方式",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "电商详情页",
+        "files": [
+          {
+            "tall": true,
+            "src": "作品集/美妆/电商详情页/详情页_8屏长图.jpg",
+            "name": "详情页_8屏长图",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/电商详情页/D01_详情首屏.jpg",
+            "name": "D01_详情首屏",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/电商详情页/D02_色号.jpg",
+            "name": "D02_色号",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/电商详情页/D03_质地.jpg",
+            "name": "D03_质地",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/电商详情页/D04_上唇.jpg",
+            "name": "D04_上唇",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/电商详情页/D05_刷头.jpg",
+            "name": "D05_刷头",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/电商详情页/D06_包装.jpg",
+            "name": "D06_包装",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/电商详情页/D07_日常.jpg",
+            "name": "D07_日常",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/美妆/电商详情页/D08_品牌收尾.jpg",
+            "name": "D08_品牌收尾",
+            "type": "image"
+          }
+        ]
+      }
+    ],
+    "previewVideos": [
+      {
+        "src": "作品集/美妆/品牌视觉/59b6237d-50c6-4edc-a140-e8fdb8b45700.mp4",
+        "name": "59b6237d-50c6-4edc-a140-e8fdb8b45700",
+        "type": "video"
+      },
+      {
+        "src": "作品集/美妆/品牌视觉/30c1ee837b22ea8211db873dbc95b353_raw.mp4",
+        "name": "30c1ee837b22ea8211db873dbc95b353_raw",
+        "type": "video"
+      },
+      {
+        "src": "作品集/美妆/品牌视觉/5b372f786dd5c25e020b3ecef99238c2_raw.mp4",
+        "name": "5b372f786dd5c25e020b3ecef99238c2_raw",
+        "type": "video"
+      }
+    ],
+    "production": {
+      "goal": "以人物肖像、唇妆表现及产品质感构建统一的美妆商业视觉，并形成可用于电商及品牌宣传的成套内容。",
+      "role": "独立完成产品视觉方向、AI 人物与产品素材生成、后期精修、广告与电商整合。",
+      "steps": [
+        [
+          "需求拆解",
+          "明确美妆产品、人物肖像与产品质感的表达方向，形成主视觉、广告及电商交付清单。"
+        ],
+        [
+          "视觉设定",
+          "固定产品外观、品牌调性、妆容、人物与色彩关系，建立一致的质感和光线。"
+        ],
+        [
+          "资产生成",
+          "拆解人物产品主视觉、半身肖像、面部特写、上妆、产品静物、质地和刷头等主题。"
+        ],
+        [
+          "后期整合",
+          "精修人物与产品细节，统一海报、电商主图和八屏详情页的色彩、字体和信息层级。"
+        ],
+        [
+          "审核交付",
+          "按产品外观、上妆表达与系列统一性检查，交付 9 张商业视觉、5 张主图、3 张海报、三条品牌视频和完整详情长图。"
+        ],
+        [
+          "复盘复用",
+          "整理人物与产品的提示词、质感参考及详情页版式，使其能迁移到新的美妆产品。"
+        ]
+      ],
+      "deliverables": [
+        "美妆商业视觉 9 张",
+        "商业海报 3 张",
+        "品牌视觉视频 3 条",
+        "电商主图 5 张",
+        "8 屏详情页与完整长图"
+      ],
+      "reuse": "沉淀人物肖像、产品质地与色号表达，以及可切换产品和文案的详情页结构。"
+    }
+  },
+  {
+    "description": "围绕四款香型构建统一的包装、色彩与品牌表达，覆盖商业产品摄影、手部护理、微距质地、电商视觉与创意广告。",
+    "subtitle": "香氛护手霜 / 品牌视觉 / 电商",
+    "id": "velune",
+    "title": "VELUNE",
+    "category": "commercial",
+    "cover": "作品集/护手霜/创意产品广告/2bbaebe5-a073-4e9c-85f8-8f2529e6266f.mp4",
+    "groups": [
+      {
+        "title": "品牌包装与视觉规范",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/护手霜/品牌包装与视觉规范/01_品牌包装与视觉规范.jpg",
+            "name": "01_品牌包装与视觉规范",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/品牌包装与视觉规范/02_包装结构_中文版.jpg",
+            "name": "02_包装结构_中文版",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/品牌包装与视觉规范/03_色彩与香型_中文版.jpg",
+            "name": "03_色彩与香型_中文版",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/品牌包装与视觉规范/04_字体与品牌应用_中文版.jpg",
+            "name": "04_字体与品牌应用_中文版",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "四款香型商业产品摄影",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/护手霜/四款香型商业产品摄影/05_商业摄影_无花果与雪松.jpg",
+            "name": "05_商业摄影_无花果与雪松",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/四款香型商业产品摄影/06_商业摄影_玫瑰与白麝香.jpg",
+            "name": "06_商业摄影_玫瑰与白麝香",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/四款香型商业产品摄影/07_商业摄影_佛手柑与绿茶.jpg",
+            "name": "07_商业摄影_佛手柑与绿茶",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/四款香型商业产品摄影/08_商业摄影_琥珀与檀木.jpg",
+            "name": "08_商业摄影_琥珀与檀木",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "膏体质地微距摄影",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/护手霜/膏体质地微距摄影/10_膏体质地_微距摄影.jpg",
+            "name": "10_膏体质地_微距摄影",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "手部模特护理大片",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/护手霜/手部模特护理大片/09_手部护理_主视觉.jpg",
+            "name": "09_手部护理_主视觉",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "品牌系列海报",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/护手霜/品牌系列海报/24_品牌海报01_四种香气.jpg",
+            "name": "24_品牌海报01_四种香气",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/品牌系列海报/25_品牌海报02_林间暖意.jpg",
+            "name": "25_品牌海报02_林间暖意",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/品牌系列海报/26_品牌海报03_花间低语.jpg",
+            "name": "26_品牌海报03_花间低语",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/品牌系列海报/27_品牌海报04_清晨茶息.jpg",
+            "name": "27_品牌海报04_清晨茶息",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/品牌系列海报/28_品牌海报05_暮色余温.jpg",
+            "name": "28_品牌海报05_暮色余温",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "电商主图",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/护手霜/电商主图/11_电商主图_四款香型.jpg",
+            "name": "11_电商主图_四款香型",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/电商主图/12_电商主图_无花果与雪松.jpg",
+            "name": "12_电商主图_无花果与雪松",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/电商主图/13_电商主图_玫瑰与白麝香_统一版.jpg",
+            "name": "13_电商主图_玫瑰与白麝香_统一版",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/电商主图/14_电商主图_佛手柑与绿茶_统一版.jpg",
+            "name": "14_电商主图_佛手柑与绿茶_统一版",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/电商主图/15_电商主图_琥珀与檀木_统一版.jpg",
+            "name": "15_电商主图_琥珀与檀木_统一版",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "电商详情页",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/护手霜/电商详情页/16_详情页01_品牌首屏.jpg",
+            "name": "16_详情页01_品牌首屏",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/电商详情页/17_详情页02_四款香型.jpg",
+            "name": "17_详情页02_四款香型",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/电商详情页/18_详情页03_香氛灵感.jpg",
+            "name": "18_详情页03_香氛灵感",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/电商详情页/19_详情页04_乳霜质地.jpg",
+            "name": "19_详情页04_乳霜质地",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/电商详情页/20_详情页05_手部护理.jpg",
+            "name": "20_详情页05_手部护理",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/电商详情页/21_详情页06_包装细节.jpg",
+            "name": "21_详情页06_包装细节",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/电商详情页/22_详情页07_使用方法.jpg",
+            "name": "22_详情页07_使用方法",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/电商详情页/23_详情页08_规格与收尾.jpg",
+            "name": "23_详情页08_规格与收尾",
+            "type": "image"
+          },
+          {
+            "tall": true,
+            "src": "作品集/护手霜/电商详情页/VELUNE_电商详情页_8屏完整长图.jpg",
+            "name": "VELUNE_电商详情页_8屏完整长图",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "创意产品广告",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/护手霜/创意产品广告/12秒巴黎古典公寓美妆广告视频生成提示词 (1).mp4",
+            "name": "12秒巴黎古典公寓美妆广告视频生成提示词 (1)",
+            "type": "video"
+          },
+          {
+            "tall": false,
+            "src": "作品集/护手霜/创意产品广告/2bbaebe5-a073-4e9c-85f8-8f2529e6266f.mp4",
+            "name": "2bbaebe5-a073-4e9c-85f8-8f2529e6266f",
+            "type": "video"
+          }
+        ]
+      }
+    ],
+    "previewVideos": [
+      {
+        "src": "作品集/护手霜/创意产品广告/2bbaebe5-a073-4e9c-85f8-8f2529e6266f.mp4",
+        "name": "2bbaebe5-a073-4e9c-85f8-8f2529e6266f",
+        "type": "video"
+      },
+      {
+        "src": "作品集/护手霜/创意产品广告/12秒巴黎古典公寓美妆广告视频生成提示词 (1).mp4",
+        "name": "12秒巴黎古典公寓美妆广告视频生成提示词 (1)",
+        "type": "video"
+      }
+    ],
+    "production": {
+      "goal": "围绕无花果与雪松、玫瑰与白麝香、佛手柑与绿茶、琥珀与檀木四款香型，建立一致的香氛护手霜品牌表达。",
+      "role": "独立完成品牌视觉、产品摄影、手部护理及电商物料的 AI 生成与成套交付。",
+      "steps": [
+        [
+          "需求拆解",
+          "明确四款香型、包装、色彩、手部护理特点与需要覆盖的品牌和电商场景。"
+        ],
+        [
+          "视觉设定",
+          "落实四款香型的色彩、包装结构、字体和品牌应用，统一产品外观。"
+        ],
+        [
+          "资产生成",
+          "生成四款香型的商业产品摄影，以及膏体微距、手部护理、系列海报和创意广告。"
+        ],
+        [
+          "后期整合",
+          "统一瓶管包装、膏体质感、香型配色和画面细节，将素材编排为主图、海报和八屏详情页。"
+        ],
+        [
+          "审核交付",
+          "核对香型标识、包装还原及系列一致性，交付完整长图、电商主图、海报和两条广告。"
+        ],
+        [
+          "复盘复用",
+          "将香型色彩、包装、字体与版式规则整理为可复用品牌规范，减少不同物料间的风格漂移。"
+        ]
+      ],
+      "deliverables": [
+        "品牌包装与规范 4 张",
+        "四款商业产品摄影 4 张",
+        "膏体微距 1 张",
+        "手部护理大片 1 张",
+        "品牌系列海报 5 张",
+        "电商主图 5 张",
+        "8 屏详情页与完整长图",
+        "创意广告 2 条"
+      ],
+      "reuse": "四款香型和包装配色规则可复用到摄影、海报、主图、详情页和新品香型。"
+    }
+  },
+  {
+    "description": "从多角度产品参考资产到跨境电商商品图、亚马逊 A+ 详情页及高级 CGI 展示，呈现产品结构、使用场景与核心卖点。",
+    "subtitle": "户外跨境电商 / 亚马逊 A+ / CGI",
+    "id": "foldtrail",
+    "title": "FOLDTRAIL",
+    "category": "commercial",
+    "cover": "作品集/户外(亚马逊平台）/高级CGI产品展示/《机械之美》视频方案.mp4",
+    "groups": [
+      {
+        "title": "多角度产品参考资产库",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R01_三分之四主参考.jpg",
+            "name": "FT01_R01_三分之四主参考",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R02_侧视图.jpg",
+            "name": "FT01_R02_侧视图",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R03_正视图.jpg",
+            "name": "FT01_R03_正视图",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R04_背视图.jpg",
+            "name": "FT01_R04_背视图",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R05_俯视图.jpg",
+            "name": "FT01_R05_俯视图",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R06A_织物与拉片特写.jpg",
+            "name": "FT01_R06A_织物与拉片特写",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R06B_金属车架特写.jpg",
+            "name": "FT01_R06B_金属车架特写",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R06C_前轮转向组件特写.jpg",
+            "name": "FT01_R06C_前轮转向组件特写",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/多角度产品参考资产库/FT01_R07_折叠状态_概念参考.jpg",
+            "name": "FT01_R07_折叠状态_概念参考",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "跨境电商商业商品图",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L01_白底主图.jpg",
+            "name": "FT01_L01_白底主图",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L02_户外生活方式.jpg",
+            "name": "FT01_L02_户外生活方式",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L03_装载空间.jpg",
+            "name": "FT01_L03_装载空间",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L04_折叠状态对比.jpg",
+            "name": "FT01_L04_折叠状态对比",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L05_材质与结构细节.jpg",
+            "name": "FT01_L05_材质与结构细节",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L06_尺寸与收纳示意.jpg",
+            "name": "FT01_L06_尺寸与收纳示意",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/跨境电商商业商品图/FT01_L07_多场景组合.jpg",
+            "name": "FT01_L07_多场景组合",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "亚马逊 A+ 详情页",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/亚马逊 A+ 详情页/FT01_A01_品牌主视觉.jpg",
+            "name": "FT01_A01_品牌主视觉",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/亚马逊 A+ 详情页/FT01_A02_核心卖点.jpg",
+            "name": "FT01_A02_核心卖点",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/亚马逊 A+ 详情页/FT01_A03_收纳与尺寸.jpg",
+            "name": "FT01_A03_收纳与尺寸",
+            "type": "image"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/亚马逊 A+ 详情页/FT01_A04_品牌生活故事.jpg",
+            "name": "FT01_A04_品牌生活故事",
+            "type": "image"
+          },
+          {
+            "tall": true,
+            "src": "作品集/户外(亚马逊平台）/亚马逊 A+ 详情页/FT01_Aplus_完整详情页长图.jpg",
+            "name": "FT01_Aplus_完整详情页长图",
+            "type": "image"
+          }
+        ]
+      },
+      {
+        "title": "高级CGI产品展示",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/高级CGI产品展示/《机械之美》视频方案.mp4",
+            "name": "《机械之美》视频方案",
+            "type": "video"
+          },
+          {
+            "tall": false,
+            "src": "作品集/户外(亚马逊平台）/高级CGI产品展示/FOLDTRAIL推车广告视频方案.mp4",
+            "name": "FOLDTRAIL推车广告视频方案",
+            "type": "video"
+          }
+        ]
+      }
+    ],
+    "previewVideos": [
+      {
+        "src": "作品集/户外(亚马逊平台）/高级CGI产品展示/《机械之美》视频方案.mp4",
+        "name": "《机械之美》视频方案",
+        "type": "video"
+      },
+      {
+        "src": "作品集/户外(亚马逊平台）/高级CGI产品展示/FOLDTRAIL推车广告视频方案.mp4",
+        "name": "FOLDTRAIL推车广告视频方案",
+        "type": "video"
+      }
+    ],
+    "production": {
+      "goal": "以户外折叠推车的结构、折叠状态、装载空间和材质细节为核心，完成符合亚马逊场景的视觉资产。",
+      "role": "独立完成多角度产品参考、跨境商品图、A+ 页面与高级 CGI 产品展示。",
+      "steps": [
+        [
+          "需求拆解",
+          "明确推车产品结构、折叠与装载功能、使用场景及亚马逊商品图与 A+ 交付要求。"
+        ],
+        [
+          "视觉设定",
+          "先固定产品外观和结构，建立三分之四、侧、正、背、俯视及织物、车架、转向、折叠共九张参考。"
+        ],
+        [
+          "资产生成",
+          "复用参考资产，生成白底主图、户外场景、装载空间、折叠对比、材质结构、尺寸收纳及多场景组合。"
+        ],
+        [
+          "后期整合",
+          "从卖点图提炼信息层级，整合为四屏 A+ 及完整长图，并制作高级 CGI 产品展示。"
+        ],
+        [
+          "审核交付",
+          "重点核对车架、织物、车轮、折叠状态和结构还原度，输出商品图、A+ 长图和两条 CGI。"
+        ],
+        [
+          "复盘复用",
+          "保存九张多角度参考、材质和结构约束，作为后续跨境商品图、详情与 CGI 的共用产品资产。"
+        ]
+      ],
+      "deliverables": [
+        "多角度参考资产 9 张",
+        "跨境商业商品图 7 张",
+        "亚马逊 A+ 4 屏与完整长图",
+        "高级 CGI 产品展示 2 条"
+      ],
+      "reuse": "将多角度参考资产复用于跨境商品图、A+ 和 CGI，以维持结构一致性，并迁移到新的实体产品。"
+    }
+  },
+  {
+    "id": "yuefei",
+    "title": "《岳飞传》",
+    "subtitle": "AI 漫剧 / 历史古装 / 编号片段",
+    "category": "film",
+    "description": "围绕历史题材角色与叙事镜头进行 AI 视觉内容生成、画面优化和合成，呈现片段交付成果。",
+    "cover": "作品集/AI漫剧/岳飞传/12月22日 (1).mp4",
+    "previewVideos": [
+      {
+        "src": "作品集/AI漫剧/岳飞传/12月22日 (1).mp4",
+        "name": "12月22日 (1)",
+        "type": "video"
+      },
+      {
+        "src": "作品集/AI漫剧/岳飞传/01.mp4",
+        "name": "01",
+        "type": "video"
+      }
+    ],
+    "groups": [
+      {
+        "title": "成片与交付版本",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/AI漫剧/岳飞传/12月22日 (1).mp4",
+            "name": "12月22日 (1)",
+            "type": "video"
+          },
+          {
+            "tall": false,
+            "src": "作品集/AI漫剧/岳飞传/01.mp4",
+            "name": "01",
+            "type": "video"
+          }
+        ]
+      }
+    ],
+    "production": {
+      "goal": "围绕历史题材角色与叙事镜头进行 AI 视觉内容生成、画面优化和合成，呈现片段交付成果。",
+      "role": "团队协作项目，参与 AI 视觉内容生成、画面优化与后期合成，配合团队制作排期及审片反馈交付。",
+      "steps": [
+        [
+          "需求与分镜",
+          "根据剧本和团队分镜明确镜头的角色、场景、动作、情绪及交付范围。"
+        ],
+        [
+          "角色与场景设定",
+          "历史题材角色与场景、镜头风格的统一。"
+        ],
+        [
+          "镜头生成",
+          "将镜头要求转化为提示词，使用参考资产和关键帧控制画面一致性，并生成和筛选可用镜头。"
+        ],
+        [
+          "优化与合成",
+          "对生成画面进行瑕疵修复、统一色调和镜头衔接，配合剪辑合成输出片段。"
+        ],
+        [
+          "审片与交付",
+          "作品集收录两条编号片段，展示项目成片片段；未标明具体修订轮次。"
+        ],
+        [
+          "复盘复用",
+          "按统一制作框架整理经过验证的角色、场景、镜头提示词和版本清单，作为后续镜头制作的可复用方法。"
+        ]
+      ],
+      "deliverables": [
+        "2 条视频片段",
+        "编号片段"
+      ],
+      "reuse": "以现有成片版本为依据，可进一步沉淀角色与场景参考、镜头提示词及交付版本清单。"
+    }
+  },
+  {
+    "id": "banchao",
+    "title": "《班超传》",
+    "subtitle": "AI 漫剧 / 历史古装 / 二改片段与分段片段",
+    "category": "film",
+    "description": "围绕历史题材镜头进行角色、场景与画面风格的一致性控制，配合团队完成视觉成片与修改。",
+    "cover": "作品集/AI漫剧/班超传/34班超-二改.mp4",
+    "previewVideos": [
+      {
+        "src": "作品集/AI漫剧/班超传/34班超-二改.mp4",
+        "name": "34班超-二改",
+        "type": "video"
+      },
+      {
+        "src": "作品集/AI漫剧/班超传/39 (1) (1).mp4",
+        "name": "39 (1) (1)",
+        "type": "video"
+      },
+      {
+        "src": "作品集/AI漫剧/班超传/45 (1).mp4",
+        "name": "45 (1)",
+        "type": "video"
+      }
+    ],
+    "groups": [
+      {
+        "title": "成片与交付版本",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/AI漫剧/班超传/34班超-二改.mp4",
+            "name": "34班超-二改",
+            "type": "video"
+          },
+          {
+            "tall": false,
+            "src": "作品集/AI漫剧/班超传/39 (1) (1).mp4",
+            "name": "39 (1) (1)",
+            "type": "video"
+          },
+          {
+            "tall": false,
+            "src": "作品集/AI漫剧/班超传/45 (1).mp4",
+            "name": "45 (1)",
+            "type": "video"
+          }
+        ]
+      }
+    ],
+    "production": {
+      "goal": "围绕历史题材镜头进行角色、场景与画面风格的一致性控制，配合团队完成视觉成片与修改。",
+      "role": "团队协作项目，参与 AI 视觉内容生成、画面优化与后期合成，配合团队制作排期及审片反馈交付。",
+      "steps": [
+        [
+          "需求与分镜",
+          "根据剧本和团队分镜明确镜头的角色、场景、动作、情绪及交付范围。"
+        ],
+        [
+          "角色与场景设定",
+          "历史题材角色、服装、道具与场景的连贯性。"
+        ],
+        [
+          "镜头生成",
+          "将镜头要求转化为提示词，使用参考资产和关键帧控制画面一致性，并生成和筛选可用镜头。"
+        ],
+        [
+          "优化与合成",
+          "对生成画面进行瑕疵修复、统一色调和镜头衔接，配合剪辑合成输出片段。"
+        ],
+        [
+          "审片与交付",
+          "作品集收录三条片段，其中明确标注二改的文件可用来呈现审片与调整后的交付版本。"
+        ],
+        [
+          "复盘复用",
+          "按统一制作框架整理经过验证的角色、场景、镜头提示词和版本清单，作为后续镜头制作的可复用方法。"
+        ]
+      ],
+      "deliverables": [
+        "3 条视频片段",
+        "二改片段与分段片段"
+      ],
+      "reuse": "以现有成片版本为依据，可进一步沉淀角色与场景参考、镜头提示词及交付版本清单。"
+    }
+  },
+  {
+    "id": "mitian",
+    "title": "《弥天记》",
+    "subtitle": "AI 漫剧 / 玄幻叙事 / 无水印 / 有片尾 / 预告",
+    "category": "film",
+    "description": "围绕玄幻叙事形成一致的角色、环境与镜头风格，并按展示用途组织不同成片版本。",
+    "cover": "作品集/AI漫剧/弥天记/弥天预告无水印.mp4",
+    "previewVideos": [
+      {
+        "src": "作品集/AI漫剧/弥天记/弥天预告无水印.mp4",
+        "name": "弥天预告无水印",
+        "type": "video"
+      },
+      {
+        "src": "作品集/AI漫剧/弥天记/2im无水印.mp4",
+        "name": "2im无水印",
+        "type": "video"
+      },
+      {
+        "src": "作品集/AI漫剧/弥天记/弥天有片尾.mp4",
+        "name": "弥天有片尾",
+        "type": "video"
+      }
+    ],
+    "groups": [
+      {
+        "title": "成片与交付版本",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/AI漫剧/弥天记/弥天预告无水印.mp4",
+            "name": "弥天预告无水印",
+            "type": "video"
+          },
+          {
+            "tall": false,
+            "src": "作品集/AI漫剧/弥天记/2im无水印.mp4",
+            "name": "2im无水印",
+            "type": "video"
+          },
+          {
+            "tall": false,
+            "src": "作品集/AI漫剧/弥天记/弥天有片尾.mp4",
+            "name": "弥天有片尾",
+            "type": "video"
+          }
+        ]
+      }
+    ],
+    "production": {
+      "goal": "围绕玄幻叙事形成一致的角色、环境与镜头风格，并按展示用途组织不同成片版本。",
+      "role": "团队协作项目，参与 AI 视觉内容生成、画面优化与后期合成，配合团队制作排期及审片反馈交付。",
+      "steps": [
+        [
+          "需求与分镜",
+          "根据剧本和团队分镜明确镜头的角色、场景、动作、情绪及交付范围。"
+        ],
+        [
+          "角色与场景设定",
+          "玄幻场景设定、人物风格、镜头连续性及预告节奏。"
+        ],
+        [
+          "镜头生成",
+          "将镜头要求转化为提示词，使用参考资产和关键帧控制画面一致性，并生成和筛选可用镜头。"
+        ],
+        [
+          "优化与合成",
+          "对生成画面进行瑕疵修复、统一色调和镜头衔接，配合剪辑合成输出片段。"
+        ],
+        [
+          "审片与交付",
+          "对应文件包括无水印、有片尾、预告无水印三条，可展示不同用途的版本管理。"
+        ],
+        [
+          "复盘复用",
+          "按统一制作框架整理经过验证的角色、场景、镜头提示词和版本清单，作为后续镜头制作的可复用方法。"
+        ]
+      ],
+      "deliverables": [
+        "3 条视频片段",
+        "无水印 / 有片尾 / 预告"
+      ],
+      "reuse": "以现有成片版本为依据，可进一步沉淀角色与场景参考、镜头提示词及交付版本清单。"
+    }
+  },
+  {
+    "id": "pet",
+    "title": "《宠物沟通师》",
+    "subtitle": "AI 漫剧 / 萌宠题材 / 一改 / 二改",
+    "category": "film",
+    "description": "针对萌宠故事镜头进行 AI 视觉内容生成与优化，配合审片意见完成片段修改。",
+    "cover": "作品集/AI漫剧/宠物沟通师/08二改-宠物 (1).mp4",
+    "previewVideos": [
+      {
+        "src": "作品集/AI漫剧/宠物沟通师/08二改-宠物 (1).mp4",
+        "name": "08二改-宠物 (1)",
+        "type": "video"
+      },
+      {
+        "src": "作品集/AI漫剧/宠物沟通师/01宠物-一改.mp4",
+        "name": "01宠物-一改",
+        "type": "video"
+      }
+    ],
+    "groups": [
+      {
+        "title": "成片与交付版本",
+        "files": [
+          {
+            "tall": false,
+            "src": "作品集/AI漫剧/宠物沟通师/08二改-宠物 (1).mp4",
+            "name": "08二改-宠物 (1)",
+            "type": "video"
+          },
+          {
+            "tall": false,
+            "src": "作品集/AI漫剧/宠物沟通师/01宠物-一改.mp4",
+            "name": "01宠物-一改",
+            "type": "video"
+          }
+        ]
+      }
+    ],
+    "production": {
+      "goal": "针对萌宠故事镜头进行 AI 视觉内容生成与优化，配合审片意见完成片段修改。",
+      "role": "团队协作项目，参与 AI 视觉内容生成、画面优化与后期合成，配合团队制作排期及审片反馈交付。",
+      "steps": [
+        [
+          "需求与分镜",
+          "根据剧本和团队分镜明确镜头的角色、场景、动作、情绪及交付范围。"
+        ],
+        [
+          "角色与场景设定",
+          "人物与萌宠形象、动作、情绪和叙事场景的连贯性。"
+        ],
+        [
+          "镜头生成",
+          "将镜头要求转化为提示词，使用参考资产和关键帧控制画面一致性，并生成和筛选可用镜头。"
+        ],
+        [
+          "优化与合成",
+          "对生成画面进行瑕疵修复、统一色调和镜头衔接，配合剪辑合成输出片段。"
+        ],
+        [
+          "审片与交付",
+          "作品集现有一改和二改两个文件，可对应展示按审片反馈迭代的交付方式。"
+        ],
+        [
+          "复盘复用",
+          "按统一制作框架整理经过验证的角色、场景、镜头提示词和版本清单，作为后续镜头制作的可复用方法。"
+        ]
+      ],
+      "deliverables": [
+        "2 条视频片段",
+        "一改 / 二改"
+      ],
+      "reuse": "以现有成片版本为依据，可进一步沉淀角色与场景参考、镜头提示词及交付版本清单。"
+    }
+  }
+];
+
+</script>
+<script>
+const framework = {
+  tracks: {
+    unified: {
+      label:'六阶段统一方法',
+      intro:'两条创作线共享一条制作链路。从需求开始，经生成、精修和交付，最终将有效方法沉淀为下一项目可复用的资产。',
+      stages:[
+        {title:'需求拆解',action:'明确题材或品类、品牌调性、目标人群、使用场景、平台规格与交付清单，规划任务优先级。',output:'项目 Brief · 视觉方向 · 任务清单',evidence:'AI 漫剧项目清单；四个电商品牌的品类、调性与成套物料范围。'},
+        {title:'资料与视觉设定',action:'整理剧本或产品资料、参考图与品牌资料，确定角色、场景、产品外观、配色、字体和画面风格。',output:'角色与场景设定 · 产品参考 · 风格板',evidence:'FOLDTRAIL 九张多角度参考、VELUNE 四款香型、VOLT DISTRICT 三款配色。',caseId:'foldtrail'},
+        {title:'提示词与生成',action:'把镜头或商品卖点拆分为可执行的提示词，选择文本、图像和视频生成模型，批量生成并筛选可用素材。',output:'关键帧 · 摄影与视频素材 · 可复用资产',evidence:'AI 漫剧 10 条视频片段；四个品牌的摄影、模特、微距、海报和创意广告。'},
+        {title:'后期精修与整合',action:'修复画面瑕疵并统一质感、色调、字体与版式，完成图文整合、剪辑、字幕、音效与成片。',output:'成片 · 海报 · 主图 · 详情页 · A+ 页面',evidence:'三个品牌八屏详情页长图、户外 A+ 长图和 AI 漫剧成片。',caseId:'beauty'},
+        {title:'审核修改与交付',action:'按产品还原、系列一致性、平台规格和镜头连贯度质检，配合反馈进行调整并整理交付版本。',output:'定稿 · 交付清单 · 版本说明',evidence:'《宠物沟通师》一改与二改；《弥天记》无水印、预告和有片尾版本。',caseId:'pet'},
+        {title:'复盘沉淀与 Skill 化',action:'记录有效提示词、工作流、版式规范与质检方法，将重复使用的内容沉淀为模板和通用 Skill。',output:'SOP · 提示词模板 · 资产库 · 质检清单',evidence:'多角度产品参考、香型与配色规范、详情页版式和镜头交付版本。',caseId:'velune'}
+      ]
+    },
+    commercial: {
+      label:'AI 品牌视觉',
+      intro:'从产品与品牌认知开始，逐步锁定外观、卖点、视觉规范与场景，然后生产可用于不同渠道的成套物料。',
+      stages:[
+        {title:'产品与品牌分析',action:'读取产品信息，明确卖点、目标人群、品牌调性、平台规格和所需视觉物料。',output:'品牌与产品 Brief · 卖点清单',evidence:'美妆的人物与质感、护手霜香型、运动鞋配色、户外推车结构。',caseId:'volt'},
+        {title:'产品参考资产',action:'先固定产品外观、标识、配色、材质和结构，建立后续生成可反复调用的产品参考。',output:'多角度产品图 · 色彩与包装规范',evidence:'FOLDTRAIL 9 张参考资产，包含五个视角、织物、车架、转向与折叠。',caseId:'foldtrail'},
+        {title:'卖点与场景生成',action:'把产品卖点转化为摄影主题、人物动作、使用场景或产品结构镜头，生成不同用途的视觉素材。',output:'商业摄影 · 微距 · 人物/模特 · 场景图',evidence:'美妆上妆与刷头特写；VELUNE 手部护理；VOLT DISTRICT 运动场景。',caseId:'velune'},
+        {title:'成套视觉与后期',action:'统一色彩、字体、质感和信息层级，将素材整理成产品摄影、海报、主图、详情页、A+ 与广告视频。',output:'系列设计物料 · 电商长图 · 动态广告',evidence:'玫瑰本色八屏详情页、VOLT DISTRICT 品牌视觉、FOLDTRAIL 亚马逊 A+。',caseId:'beauty'},
+        {title:'审核与平台交付',action:'检查产品外观还原、各物料卖点清晰度、系列一致性及平台规格，输出完整交付。',output:'主图 · 海报 · 详情长图 · 视频定稿',evidence:'四个品牌的真实商品图、长图、系列海报与广告视频。',caseId:'volt'},
+        {title:'品牌资产与模板复用',action:'归档产品参考、品牌色彩与包装、版式、提示词及检查标准，减少新品类的生成偏差。',output:'品牌规范 · 产品参考库 · 详情模板',evidence:'VELUNE 四款香型与包装规则；FOLDTRAIL 多角度资产库。',caseId:'foldtrail'}
+      ]
+    },
+    film: {
+      label:'AI 漫剧',
+      intro:'以团队的剧本、分镜和审片要求为依据，围绕镜头连续性、角色一致性与版本交付进行生成和合成。',
+      stages:[
+        {title:'剧本与分镜拆解',action:'理解剧本与集数节奏，将剧情拆为角色、场景、动作、情绪、景别及镜头时长，并配合排期。',output:'镜头清单 · 制作排期',evidence:'《班超传》《岳飞传》《弥天记》《宠物沟通师》四部作品。',caseId:'banchao'},
+        {title:'角色与场景设定',action:'围绕人物身份、表情、服饰、道具和场景光影、色调确定统一的视觉方向。',output:'角色参考 · 场景参考 · 镜头风格',evidence:'历史古装、玄幻和萌宠项目中的人物与场景风格。',caseId:'yuefei'},
+        {title:'镜头提示词与生成',action:'把镜头拆为主体、动作、构图、光线、风格、运镜等提示词，使用参考图或关键帧控制连续性并生成视频。',output:'镜头提示词 · 关键帧 · 视频片段',evidence:'现有四部 AI 漫剧共 10 条视频片段。',caseId:'mitian'},
+        {title:'后期精修与合成',action:'修复画面瑕疵，统一色调和质感，完成剪辑、镜头衔接、配音、音效、字幕及片尾输出的项目链路。',output:'成片片段 · 镜头与视听整合',evidence:'已有带片尾和无水印的成片、预告等版本。',caseId:'mitian'},
+        {title:'审片与版本交付',action:'对齐审片意见，进行必要修改，根据用途组织一改、二改、无水印、预告或有片尾版本。',output:'修改版本 · 正片与预告 · 版本清单',evidence:'《宠物沟通师》一改/二改；《弥天记》无水印、预告、有片尾。',caseId:'pet'},
+        {title:'镜头与版本沉淀',action:'整理角色和场景参考、有效镜头提示词、资产及修改记录，以便下一集或下一项目复用。',output:'角色与镜头库 · 提示词模板 · 交付清单',evidence:'《班超传》二改与分段片段、《宠物沟通师》一改和二改。',caseId:'banchao'}
+      ]
+    }
+  },
+  assets:[
+    {title:'产品参考资产',description:'先建立多角度结构参考，再用于商品图、A+ 与 CGI，保持不同产出中的产品外观一致。',caseId:'foldtrail',example:'FOLDTRAIL · 9 张参考'},
+    {title:'品牌规范资产',description:'香型、配色、包装、字体与品牌应用形成统一规则，复用于摄影、海报、主图和详情。',caseId:'velune',example:'VELUNE · 4 款香型'},
+    {title:'成套版式资产',description:'将完整详情页与 A+ 长图整理为可复用的信息层级和版式模板。',caseId:'volt',example:'VOLT DISTRICT · 8 屏详情'},
+    {title:'镜头与版本资产',description:'按角色、场景、镜头提示词和审片版本组织素材，有效方法可用于后续镜头。',caseId:'mitian',example:'弥天记 · 3 个交付版本'}
+  ],
+  skillStructure:['适用场景','输入要求','操作步骤','工具与模型','提示词与参数','质量检查','输出示例','使用边界']
+};
+
+</script>
+<script>
+const projectThemes = {
+  volt:['#273641','#171c22'],beauty:['#674f4e','#2b2021'],velune:['#786143','#30261d'],foldtrail:['#475642','#232a22'],
+  banchao:['#504032','#241d18'],yuefei:['#474b43','#232620'],mitian:['#3a3d54','#1d1c2a'],pet:['#605443','#28231c']
+};
+const track = document.querySelector('#work-track');
+const stage = document.querySelector('#work-stage');
+const stageMedia = document.querySelector('#stage-media');
+const stageInfo = document.querySelector('.stage-info');
+const stageVisual = document.querySelector('#stage-visual');
+const count = document.querySelector('#project-count');
+const steps = document.querySelector('#project-steps');
+const progress = document.querySelector('#stage-progress');
+const previous = document.querySelector('#previous-project');
+const next = document.querySelector('#next-project');
+const visualIndex = document.querySelector('#visual-index');
+const stagePlay = document.querySelector('#stage-play');
+const nextPreview = document.querySelector('#stage-next-preview');
+const nextPreviewMedia = document.querySelector('#next-preview-media');
+const nextPreviewTitle = document.querySelector('#next-preview-title');
+const detail = document.querySelector('#detail');
+const gallery = document.querySelector('#gallery');
+const caseFeature = document.querySelector('#case-feature');
+const caseVideoSwitcher = document.querySelector('#case-video-switcher');
+const caseGalleryHeading = document.querySelector('.case-gallery-heading');
+const caseStory = document.querySelector('#case-story');
+const filterButtons = [...document.querySelectorAll('.filter button')];
+const stickyStage = matchMedia('(min-width: 900px) and (min-height: 500px)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let filtered = [...projects];
+let active = 0;
+let currentProject;
+let visuals = [];
+let visual = 0;
+let lastTrigger;
+let framePending = false;
+let previewProject;
+let commercialOverview=false;
+let overviewLockUntil=0;
+let stageVisible = false;
+const visibleTiles = new Set();
+let preferredTile;
+
+function makeVideo(src,title,mode) {
+  const video = document.createElement('video');
+  video.playsInline = true;
+  video.setAttribute('playsinline','');
+  video.setAttribute('aria-label',title);
+  if(mode==='gallery' || mode==='feature'){
+    video.src = src;
+    video.controls = true;
+    video.preload = mode==='feature'?'metadata':'none';
+    return video;
+  }
+  video.defaultMuted = true;
+  video.muted = true;
+  video.setAttribute('muted','');
+  video.loop = true;
+  video.preload = mode==='tile'?'none':'metadata';
+  if(mode==='tile') video.dataset.src=src;
+  else video.src=src;
+  video.addEventListener('loadedmetadata',()=>{
+    if(Number.isFinite(video.duration) && video.duration>1) video.currentTime=Math.min(.35,video.duration/4);
+  },{once:true});
+  video.addEventListener('timeupdate',()=>{
+    if(Number.isFinite(video.duration) && video.duration>25 && video.currentTime>9.5) video.currentTime=.35;
+  });
+  return video;
+}
+
+function createMedia(file,mode='gallery') {
+  if(file.type==='video') return makeVideo(file.src,file.name,mode);
+  const img = document.createElement('img');
+  img.src=file.src;
+  img.alt=file.name;
+  img.decoding='async';
+  img.loading='lazy';
+  return img;
+}
+
+function setPreview(video,play) {
+  if(!video) return;
+  if(play && video.dataset.src && !video.getAttribute('src')){
+    video.src=video.dataset.src;
+    video.preload='metadata';
+  }
+  if(play && !reducedMotion && !document.hidden && !detail.open && !document.querySelector('#guide-dialog').open) {
+    video.play().catch(()=>{if(video.parentElement===stageMedia)stagePlay.hidden=false;});
+  } else video.pause();
+}
+
+function syncVideos() {
+  setPreview(stageMedia.querySelector('video'),stageVisible);
+  setPreview(nextPreviewMedia.querySelector('video'),stageVisible&&!nextPreview.hidden&&stickyStage.matches);
+  const ordered=[...visibleTiles].sort((a,b)=>{
+    if(a===preferredTile)return -1;
+    if(b===preferredTile)return 1;
+    const anchor=window.innerHeight/2;
+    return Math.abs(a.getBoundingClientRect().top-anchor)-Math.abs(b.getBoundingClientRect().top-anchor);
+  });
+  for (const [index,video] of ordered.entries()) setPreview(video,index<(window.innerWidth<900?2:4));
+}
+
+const stageObserver=new IntersectionObserver(entries=>{
+  stageVisible=entries[0].isIntersecting;
+  syncVideos();
+},{threshold:.25});
+stageObserver.observe(stageVisual);
+const tileObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    const video=entry.target;
+    if(entry.isIntersecting){
+      if(!video.getAttribute('src')){
+        video.src=video.dataset.src;
+        video.preload='metadata';
+      }
+      visibleTiles.add(video);
+    }else{
+      visibleTiles.delete(video);
+      video.pause();
+    }
+  });
+  syncVideos();
+},{threshold:.32});
+document.addEventListener('visibilitychange',syncVideos);
+document.addEventListener('portfolio:modal',syncVideos);
+
+function animate(element,name) {
+  element.classList.remove(name);
+  if(!reducedMotion){void element.offsetWidth;element.classList.add(name);}
+}
+
+function renderVisual() {
+  const item=visuals[visual];
+  const old=stageMedia.querySelector('video');
+  if(old) old.pause();
+    const video=createMedia(item,'stage');
+  stagePlay.hidden=false;
+  video.addEventListener('play',()=>{stagePlay.hidden=true;});
+  video.addEventListener('pause',()=>{if(stageVisible)stagePlay.hidden=false;});
+  stageMedia.replaceChildren(video);
+  visualIndex.textContent=String(visual+1).padStart(2,'0')+' / '+String(visuals.length).padStart(2,'0')+' · 切换视频 ↗';
+  visualIndex.setAttribute('aria-label','切换当前项目的视频');
+  visualIndex.disabled=visuals.length<2;
+  animate(stageMedia,'is-changing');
+  syncVideos();
+}
+
+function syncStepVisibility(button) {
+  if(!button) return;
+  const outer=steps.getBoundingClientRect(), inner=button.getBoundingClientRect();
+  if(inner.right>outer.right) steps.scrollLeft+=inner.right-outer.right;
+  else if(inner.left<outer.left) steps.scrollLeft-=outer.left-inner.left;
+}
+function renderProject(index) {
+  commercialOverview=false;
+  document.querySelector('#open-case').innerHTML='查看完整案例 <span>↗</span>';
+  active=Math.max(0,Math.min(index,filtered.length-1));
+  const project=filtered[active];
+  if(!project)return;
+  const changing=currentProject!==project;
+  currentProject=project;
+  if(changing){
+    const [tone,toneDark]=projectThemes[project.id] || ['#363f35','#202720'];
+    stageVisual.style.setProperty('--tone',tone);
+    stageVisual.style.setProperty('--toneDark',toneDark);
+    document.querySelector('#project-category').textContent=project.category==='film'?'AI FILM / 漫剧':'COMMERCIAL VISUAL / 电商';
+    document.querySelector('#project-title').textContent=project.title;
+    document.querySelector('#project-subtitle').textContent=project.subtitle;
+    document.querySelector('#project-summary').textContent=project.production.goal;
+    visuals=project.previewVideos;
+    visual=0;
+    renderVisual();
+    animate(stageInfo,'is-changing');
+  }
+  count.textContent=String(active+1).padStart(2,'0')+' / '+String(filtered.length).padStart(2,'0');
+  progress.style.width=((active+1)/filtered.length*100)+'%';
+  previous.disabled=active===0;
+  next.disabled=active===filtered.length-1;
+  const upcoming=filtered[active+1];
+  nextPreview.hidden=!upcoming;
+  stageVisual.classList.toggle('has-next',Boolean(upcoming));
+  if(upcoming && previewProject!==upcoming){
+    nextPreviewMedia.querySelector('video')?.pause();
+    previewProject=upcoming;
+    nextPreview.style.setProperty('--peek-tone',(projectThemes[upcoming.id]||['#34392d'])[0]);
+    nextPreviewTitle.textContent=upcoming.title;
+    nextPreviewMedia.replaceChildren(createMedia(upcoming.previewVideos[0],'peek'));
+  }else if(!upcoming && previewProject){
+    previewProject=null;
+    nextPreviewMedia.querySelector('video')?.pause();
+    nextPreviewMedia.replaceChildren();
+  }
+  for(const button of steps.querySelectorAll('button')){
+    const selected=Number(button.dataset.index)===active;
+    button.classList.toggle('selected',selected);
+    button.setAttribute('aria-pressed',String(selected));
+    if(selected) syncStepVisibility(button);
+  }
+  syncVideos();
+}
+function renderCommercialOverview(){
+  commercialOverview=true;
+  overviewLockUntil=Date.now()+1000;
+  currentProject=null;
+  active=0;
+  visuals=[{src:stageMedia.dataset.commercialReel,name:'商业视觉精选｜户外 · 唇釉 · 护手霜 · 运动鞋',type:'video'}];
+  visual=0;
+  stageVisual.style.setProperty('--tone','#343e2c');
+  stageVisual.style.setProperty('--toneDark','#20261a');
+  document.querySelector('#project-category').textContent='COMMERCIAL VISUAL / 四个品牌精选';
+  document.querySelector('#project-title').textContent='商业视觉精选';
+  document.querySelector('#project-subtitle').textContent='户外 / 口唇釉 / 护手霜 / 运动鞋';
+  document.querySelector('#project-summary').textContent='四个品牌各选一段创意广告，集中展示不同产品、场景和视觉调性的动态成果。选择下方项目可查看完整案例及全部广告视频。';
+  renderVisual();
+  visualIndex.textContent='四品牌精选 · 16秒';
+  visualIndex.disabled=true;
+  document.querySelector('#open-case').innerHTML='浏览四个项目 <span>↗</span>';
+  count.textContent='总览 / 04';
+  progress.style.width='0%';
+  previous.disabled=true;next.disabled=false;
+  for(const button of steps.querySelectorAll('button')){
+    button.classList.remove('selected');button.setAttribute('aria-pressed','false');
+  }
+  const upcoming=filtered[0];
+  previewProject=upcoming;
+  nextPreview.hidden=false;
+  stageVisual.classList.add('has-next');
+  nextPreview.style.setProperty('--peek-tone',(projectThemes[upcoming.id]||['#34392d'])[0]);
+  nextPreviewTitle.textContent=upcoming.title;
+  nextPreviewMedia.replaceChildren(createMedia(upcoming.previewVideos[0],'peek'));
+  syncVideos();
+}
+function getScrollSpace(){return Math.max(0,track.offsetHeight-stage.offsetHeight);}
+function trackHeaderHeight(){return document.querySelector('.site-header').offsetHeight;}
+function goTo(index,scroll=true){
+  renderProject(index);
+  if(scroll && stickyStage.matches && getScrollSpace()>0){
+    const origin=window.scrollY+track.getBoundingClientRect().top-trackHeaderHeight();
+    window.scrollTo({top:origin+getScrollSpace()*active/Math.max(1,filtered.length-1),behavior:'auto'});
+  }
+}
+function applyFilter(category,scroll=false){
+  filtered=projects.filter(project=>category==='all'||project.category===category);
+  if(category==='commercial'){const order=['foldtrail','beauty','velune','volt'];filtered.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));}
+  if(!filtered.length) filtered=[...projects];
+  filterButtons.forEach(button=>{
+    const selected=button.dataset.filter===category;
+    button.classList.toggle('active',selected);
+    button.setAttribute('aria-pressed',String(selected));
+  });
+  track.style.setProperty('--stages',filtered.length);
+  steps.replaceChildren();
+  filtered.forEach((project,index)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.dataset.index=String(index);
+    button.textContent=String(index+1).padStart(2,'0');
+    button.setAttribute('aria-label','查看 '+project.title);
+    button.addEventListener('click',()=>goTo(index));
+    steps.append(button);
+  });
+  goTo(0,scroll);
+  if(category==='commercial')renderCommercialOverview();
+}
+function syncScroll(){
+  framePending=false;
+  if(!stickyStage.matches || filtered.length<2)return;
+  const rect=track.getBoundingClientRect(), header=trackHeaderHeight(), space=getScrollSpace();
+  if(rect.top>header||rect.bottom<header||space<=0)return;
+  const fraction=Math.min(1,Math.max(0,(header-rect.top)/space));
+  const index=Math.round(fraction*(filtered.length-1));
+  if(commercialOverview){if(Date.now()>overviewLockUntil&&fraction>.08)renderProject(index);}
+  else if(index!==active)renderProject(index);
+}
+window.addEventListener('scroll',()=>{
+  if(!framePending){framePending=true;requestAnimationFrame(syncScroll);}
+},{passive:true});
+window.addEventListener('resize',()=>{requestAnimationFrame(syncScroll);syncVideos();});
+previous.addEventListener('click',()=>goTo(active-1));
+next.addEventListener('click',()=>goTo(commercialOverview?0:active+1));
+nextPreview.addEventListener('click',()=>goTo(commercialOverview?0:active+1));
+stagePlay.addEventListener('click',()=>{stageMedia.querySelector('video')?.play().catch(()=>{});});
+let dragStart;
+stageMedia.addEventListener('pointerdown',event=>{
+  if(event.button!==0)return;
+  dragStart={x:event.clientX,y:event.clientY,id:event.pointerId};
+  if(stageMedia.setPointerCapture)stageMedia.setPointerCapture(event.pointerId);
+});
+stageMedia.addEventListener('pointerup',event=>{
+  if(!dragStart||dragStart.id!==event.pointerId)return;
+  const dx=event.clientX-dragStart.x,dy=event.clientY-dragStart.y;
+  dragStart=null;
+  if(Math.abs(dx)>=65&&Math.abs(dx)>=Math.abs(dy)*1.3)goTo(commercialOverview?0:active+(dx<0?1:-1));
+});
+stageMedia.addEventListener('pointercancel',()=>{dragStart=null;});
+visualIndex.addEventListener('click',()=>{visual=(visual+1)%visuals.length;renderVisual();});
+stage.addEventListener('keydown',event=>{
+  if(event.target!==stageVisual&&event.target!==stage)return;
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault();goTo(commercialOverview?0:active+(event.key==='ArrowRight'?1:-1));
+  }
+});
+filterButtons.forEach(button=>button.addEventListener('click',()=>applyFilter(button.dataset.filter,true)));
+document.addEventListener('portfolio:filter',event=>applyFilter(event.detail,false));
+applyFilter('all');
+
+function textElement(element,text,className){
+  const node=document.createElement(element);
+  if(className)node.className=className;
+  node.textContent=text;
+  return node;
+}
+function renderCaseStory(production){
+  const overview=document.createElement('div');
+  overview.className='case-overview';
+  for(const [label,text] of [['项目目标',production.goal],['个人职责',production.role]]){
+    const article=document.createElement('article');
+    article.append(textElement('h3',label),textElement('p',text));
+    overview.append(article);
+  }
+  const heading=textElement('h3','制作过程','case-heading');
+  const list=document.createElement('ol');
+  list.className='case-steps';
+  for(const [index,[title,description]] of production.steps.entries()){
+    const item=document.createElement('li');
+    item.append(textElement('span',String(index+1).padStart(2,'0'),'mono'),textElement('h4',title),textElement('p',description));
+    list.append(item);
+  }
+  const results=document.createElement('div');
+  results.className='case-results';
+  const delivery=document.createElement('article');
+  const chips=document.createElement('ul');
+  production.deliverables.forEach(item=>chips.append(textElement('li',item)));
+  delivery.append(textElement('h3','实际交付'),chips);
+  const reuse=document.createElement('article');
+  reuse.append(textElement('h3','复盘与可复用资产'),textElement('p',production.reuse));
+  results.append(delivery,reuse);
+  caseStory.replaceChildren(overview,heading,list,results);
+}
+
+let caseVideos=[];
+let caseVideoIndex=0;
+function caseVideoLabel(project,item,index){
+  if(/^[a-f0-9]{8}-|^[a-f0-9]{24,}/i.test(item.name)){
+    return (project.id==='beauty'?'品牌视觉':'创意广告')+' '+String(index+1).padStart(2,'0');
+  }
+  return item.name.replace(/视频方案$/,'').replace(/_raw$/,'');
+}
+function renderCaseVideoSwitcher(project){
+  caseVideos=project.previewVideos;
+  caseVideoIndex=0;
+  const header=document.createElement('div');
+  header.className='case-video-bar';
+  header.append(textElement('h3',project.category==='film'?'项目成片与版本':'广告与创意视频'));
+  const counter=textElement('span','','mono');
+  header.append(counter);
+  const tabs=document.createElement('div');
+  tabs.className='case-video-tabs';
+  const controls=document.createElement('div');
+  controls.className='case-video-controls';
+  const prev=textElement('button','←');
+  prev.type='button';prev.setAttribute('aria-label','上一个视频');
+  const nextVideo=textElement('button','→');
+  nextVideo.type='button';nextVideo.setAttribute('aria-label','下一个视频');
+  controls.append(prev,nextVideo);
+  function select(index,autoplay=false){
+    caseVideoIndex=Math.max(0,Math.min(index,caseVideos.length-1));
+    caseFeature.querySelector('video')?.pause();
+    const player=createMedia(caseVideos[caseVideoIndex],'feature');
+    caseFeature.replaceChildren(player);
+    if(autoplay)player.play().catch(()=>{});
+    counter.textContent=String(caseVideoIndex+1).padStart(2,'0')+' / '+String(caseVideos.length).padStart(2,'0');
+    prev.disabled=caseVideoIndex===0;nextVideo.disabled=caseVideoIndex===caseVideos.length-1;
+    for(const [i,button] of [...tabs.children].entries()){
+      button.classList.toggle('active',i===caseVideoIndex);
+      button.setAttribute('aria-pressed',String(i===caseVideoIndex));
+    }
+  }
+  caseVideos.forEach((item,index)=>{
+    const button=textElement('button',caseVideoLabel(project,item,index));
+    button.type='button';
+    button.addEventListener('click',()=>select(index,true));
+    tabs.append(button);
+  });
+  prev.addEventListener('click',()=>select(caseVideoIndex-1,true));
+  nextVideo.addEventListener('click',()=>select(caseVideoIndex+1,true));
+  caseVideoSwitcher.replaceChildren(header,tabs,controls);
+  select(0);
+}
+function openCase(project,trigger) {
+  if(!project)return;
+  lastTrigger=trigger;
+  document.querySelector('#detail-title').textContent=project.title;
+  document.querySelector('#detail-type').textContent=project.subtitle;
+  document.querySelector('#detail-desc').textContent=project.description;
+  renderCaseVideoSwitcher(project);
+  renderCaseStory(project.production);
+  gallery.replaceChildren();
+  for(const group of project.groups){
+    const files=group.files.filter(file=>file.type!=='video');
+    if(!files.length)continue;
+    const heading=textElement('h3',group.title);
+    const grid=document.createElement('div');
+    grid.className='gallery-group';
+    for(const file of files){
+      const figure=document.createElement('figure');
+      if(file.tall)figure.classList.add('tall');
+      figure.append(createMedia(file),textElement('figcaption',file.name));
+      grid.append(figure);
+    }
+    gallery.append(heading,grid);
+  }
+  caseGalleryHeading.hidden=gallery.children.length===0;
+  detail.showModal();
+  document.body.classList.add('dialog-open');
+  detail.scrollTop=0;
+  document.dispatchEvent(new Event('portfolio:modal'));
+}
+const caseButton=document.querySelector('#open-case');
+const stageButton=document.querySelector('#stage-open');
+caseButton.addEventListener('click',()=>{if(commercialOverview)goTo(0);else openCase(currentProject,caseButton);});
+stageButton.addEventListener('click',()=>{if(commercialOverview)goTo(0);else openCase(currentProject,stageButton);});
+document.addEventListener('portfolio:open-case',event=>openCase(projects.find(project=>project.id===event.detail.id),event.detail.trigger));
+detail.querySelector('.close-detail').addEventListener('click',()=>detail.close());
+detail.addEventListener('close',()=>{
+  caseFeature.replaceChildren();
+  caseVideoSwitcher.replaceChildren();
+  caseStory.replaceChildren();
+  gallery.replaceChildren();
+  document.body.classList.remove('dialog-open');
+  lastTrigger?.focus({preventScroll:true});
+  document.dispatchEvent(new Event('portfolio:modal'));
+});
+detail.addEventListener('click',event=>{
+  if(event.target!==detail)return;
+  const rect=detail.getBoundingClientRect();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)detail.close();
+});
+
+const projectGrid=document.querySelector('#project-grid');
+for(const project of projects){
+  const tile=document.createElement('button');
+  tile.type='button';
+  tile.className='project-tile';
+  tile.setAttribute('aria-label','查看 '+project.title+' 完整案例');
+  tile.style.setProperty('--tile-tone',(projectThemes[project.id]||['#34392d'])[0]);
+  const cover=document.createElement('div');
+  cover.className='tile-image';
+  const video=createMedia(project.previewVideos[0],'tile');
+  cover.append(video);
+  const info=document.createElement('div');
+  info.className='tile-info';
+  info.append(textElement('strong',project.title),textElement('span','↗'));
+  tile.append(cover,info);
+    tile.addEventListener('click',()=>openCase(project,tile));
+  tile.addEventListener('pointerenter',()=>{preferredTile=video;syncVideos();});
+  tile.addEventListener('pointerleave',()=>{if(preferredTile===video)preferredTile=null;syncVideos();});
+  tile.addEventListener('focus',()=>{preferredTile=video;syncVideos();});
+  tile.addEventListener('blur',()=>{if(preferredTile===video)preferredTile=null;syncVideos();});
+  tileObserver.observe(video);
+  projectGrid.append(tile);
+}
+
+document.querySelector('#copy-wechat').addEventListener('click',async()=>{
+  const status=document.querySelector('#copy-status');
+  try{await navigator.clipboard.writeText('DY15555151272');status.textContent='微信号已复制';}
+  catch{status.textContent='微信号：DY15555151272（可长按或选中复制）';}
+});
+
+
+
+
+
+
+
+
+</script>
+<script>
+const workflowTabs=[...document.querySelectorAll('[data-flow]')];
+const workflowSteps=document.querySelector('#workflow-steps');
+const workflowIntro=document.querySelector('#workflow-intro');
+const workflowNumber=document.querySelector('#workflow-number');
+const workflowTitle=document.querySelector('#workflow-title');
+const workflowAction=document.querySelector('#workflow-action');
+const workflowOutput=document.querySelector('#workflow-output');
+const workflowEvidence=document.querySelector('#workflow-evidence');
+const workflowCase=document.querySelector('#workflow-case');
+const workflowPrev=document.querySelector('#workflow-prev');
+const workflowNext=document.querySelector('#workflow-next');
+let flowKey='unified';
+let stepIndex=0;
+function selectStage(index){
+  const stages=framework.tracks[flowKey].stages;
+  stepIndex=Math.min(stages.length-1,Math.max(0,index));
+  const step=stages[stepIndex];
+  workflowNumber.textContent='STAGE '+String(stepIndex+1).padStart(2,'0')+' / '+String(stages.length).padStart(2,'0');
+  workflowTitle.textContent=step.title;
+  workflowAction.textContent=step.action;
+  workflowOutput.textContent=step.output;
+  workflowEvidence.textContent=step.evidence;
+  workflowCase.hidden=!step.caseId;
+  workflowCase.dataset.caseId=step.caseId||'';
+  workflowPrev.disabled=stepIndex===0;
+  workflowNext.disabled=stepIndex===stages.length-1;
+  for(const [i,button] of [...workflowSteps.children].entries()){
+    button.classList.toggle('active',i===stepIndex);
+    button.setAttribute('aria-pressed',String(i===stepIndex));
+  }
+}
+function selectTrack(key){
+  flowKey=key;
+  const track=framework.tracks[key];
+  workflowIntro.textContent=track.intro;
+  workflowTabs.forEach(tab=>{
+    const active=tab.dataset.flow===key;
+    tab.classList.toggle('active',active);
+    tab.setAttribute('aria-selected',String(active));
+    tab.tabIndex=active?0:-1;
+  });
+  workflowSteps.replaceChildren();
+  track.stages.forEach((stage,index)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='workflow-step';
+    const number=document.createElement('span');
+    number.textContent=String(index+1).padStart(2,'0');
+    const title=document.createElement('strong');
+    title.textContent=stage.title;
+    button.append(number,title);
+    button.addEventListener('click',()=>selectStage(index));
+    workflowSteps.append(button);
+  });
+  selectStage(0);
+}
+workflowTabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>selectTrack(tab.dataset.flow));
+  tab.addEventListener('keydown',event=>{
+    if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+    event.preventDefault();
+    const next=(index+(event.key==='ArrowRight'?1:-1)+workflowTabs.length)%workflowTabs.length;
+    selectTrack(workflowTabs[next].dataset.flow);
+    workflowTabs[next].focus();
+  });
+});
+workflowPrev.addEventListener('click',()=>selectStage(stepIndex-1));
+workflowNext.addEventListener('click',()=>selectStage(stepIndex+1));
+function viewFrameworkCase(id,trigger){
+  if(id)document.dispatchEvent(new CustomEvent('portfolio:open-case',{detail:{id,trigger}}));
+}
+workflowCase.addEventListener('click',()=>viewFrameworkCase(workflowCase.dataset.caseId,workflowCase));
+for(const asset of framework.assets){
+  const article=document.createElement('article');
+  const label=document.createElement('span');
+  label.className='mono';
+  label.textContent=asset.example;
+  const title=document.createElement('h4');
+  title.textContent=asset.title;
+  const description=document.createElement('p');
+  description.textContent=asset.description;
+  const button=document.createElement('button');
+  button.className='text-link';
+  button.type='button';
+  button.textContent='查看实际案例 ↗';
+  button.addEventListener('click',()=>viewFrameworkCase(asset.caseId,button));
+  article.append(label,title,description,button);
+  document.querySelector('#workflow-assets').append(article);
+}
+framework.skillStructure.forEach(label=>{
+  const item=document.createElement('li');
+  item.textContent=label;
+  document.querySelector('#skill-structure').append(item);
+});
+selectTrack('unified');
+
+</script>
+<script>
+const poseRoot = '作品集IP形象/静态姿势/';
+const motionReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const portrait = document.querySelector('.profile-visual');
+const portraitImage = document.querySelector('#portrait-image');
+const portraitToggle = document.querySelector('#portrait-toggle');
+
+portraitToggle.addEventListener('click',()=>{
+  const turned = portrait.classList.toggle('is-turnaround');
+  portraitImage.src = turned
+    ? '作品集IP形象/exec-8e14200e-d4ca-4cc5-8f19-32472e3253fa.png'
+    : poseRoot+'02_挥手欢迎.png';
+  portraitImage.alt = turned ? '小意 IP 三视图' : '小意挥手欢迎';
+  portraitToggle.innerHTML = turned ? '返回角色正面 <span>↗</span>' : '查看角色三视图 <span>↗</span>';
+  portraitToggle.setAttribute('aria-pressed',String(turned));
+});
+
+const capabilities = [
+  {label:'GENERATION',title:'让创意拥有形状',description:'围绕题材进行视觉设定、提示词设计、模型选择与多模型协同，精准控制画面风格，保持系列视觉一致。',tools:'可灵 / 即梦 / Seedance / Liblib',pose:'06_思考姿态.png'},
+  {label:'COMMERCIAL VISUAL',title:'让卖点变成视觉语言',description:'提炼品牌与产品的核心卖点，用商业摄影、海报、电商主图、详情页及广告创意构成统一的视觉表达。',tools:'品牌 / 电商 / 创意广告',pose:'03_向左指引.png'},
+  {label:'POST PRODUCTION',title:'从画面精修到成片',description:'运用 Photoshop、Adobe Illustrator、剪映完成画面精修、版式设计、剪辑合成与成片输出。',tools:'精修 / 版式 / 剪辑',pose:'05_举起相机.png'},
+  {label:'WORKFLOW',title:'让创作经验持续复用',description:'整理有效的创作方法，沉淀可复用的 Skill，快速学习新工具并迁移到不同项目，与团队共同推进交付。',tools:'方法沉淀 / 跨团队协作',pose:'04_向右指引.png'}
+];
+const skillButtons = [...document.querySelectorAll('.skill-tab')];
+function selectSkill(index) {
+  const skill = capabilities[index];
+  skillButtons.forEach((button,i)=>{
+    button.classList.toggle('active',i===index);
+    button.setAttribute('aria-selected',String(i===index));
+    button.tabIndex = i===index ? 0 : -1;
+  });
+  document.querySelector('#skill-label').textContent = skill.label;
+  document.querySelector('#skill-title').textContent = skill.title;
+  document.querySelector('#skill-description').textContent = skill.description;
+  document.querySelector('#skill-tools').textContent = skill.tools;
+  const figure = document.querySelector('#skill-pose');
+  figure.src = poseRoot+skill.pose;
+  figure.alt = '小意 · '+skill.title;
+  if(!motionReduced && typeof figure.animate==='function') figure.animate([{opacity:.4,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'ease-out'});
+}
+skillButtons.forEach((button,index)=>{
+  button.addEventListener('click',()=>selectSkill(index));
+  button.addEventListener('keydown',event=>{
+    const offsets={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1};
+    if(!(event.key in offsets)) return;
+    event.preventDefault();
+    const next=(index+offsets[event.key]+skillButtons.length)%skillButtons.length;
+    selectSkill(next);
+    skillButtons[next].focus();
+  });
+});
+selectSkill(0);
+
+const guideDialog = document.querySelector('#guide-dialog');
+const guideTitle = document.querySelector('#guide-title');
+const guideMessage = document.querySelector('#guide-message');
+const guidePose = document.querySelector('#guide-pose');
+const guideAction = document.querySelector('#guide-action');
+const guideVisual = document.querySelector('.guide-visual');
+const guideResponse = document.querySelector('#guide-response');
+const choiceButtons = [...document.querySelectorAll('[data-destination]')];
+const guideHint = document.querySelector('#guide-hint');
+let activeScene = 'top';
+let guideTrigger;
+let responseTimer;
+let guidePlaybackGeneration=0;
+const sceneMessages = {
+  top:{title:'嘿，我是小意。',message:'欢迎来到戴钥的作品集！你想先看哪一类创作？',pose:'02_挥手欢迎.png',hint:'带你探索作品集'},
+  about:{title:'认识戴钥之后，',message:'要不要跟我一起看看设计师把这些想法变成了哪些作品？',pose:'01_自然站立.png',hint:'认识我的经历'},
+  works:{title:'找到感兴趣的作品了吗？',message:'我们可以继续看不同类型的作品，或者看看它们到底是怎么做出来的。',pose:'03_向左指引.png',hint:'帮你找到想看的作品'},
+  workflow:{title:'每一步制作都有依据。',message:'想进入实际案例看看从制作到交付的过程吗？',pose:'06_思考姿态.png',hint:'一起看看制作流程'},
+  skills:{title:'创意可以这样落地。',message:'想看对应的视觉作品，或者聊聊你自己的创意？',pose:'06_思考姿态.png',hint:'聊聊创作思路'},
+  contact:{title:'期待与你一起创作。',message:'谢谢你来逛我的作品集。想继续看作品，或者和我联系，都可以告诉我。',pose:'07_挥手告别.png',hint:'欢迎继续交流'}
+};
+const destinations = {
+  commercial:{response:'好呀！我带你进入品牌和电商视觉的世界。',pose:'04_向右指引.png',target:'work-track',filter:'commercial'},
+  film:{response:'走，我们一起去看 AI 影像！',pose:'05_举起相机.png',target:'work-track',filter:'film'},
+  about:{response:'当然，我来带你认识一下戴钥吧。',pose:'01_自然站立.png',target:'about'},
+  workflow:{response:'好，我带你看看项目从需求到交付的全部过程。',pose:'06_思考姿态.png',target:'workflow'},
+  contact:{response:'很期待听到你的想法。我们去联系区吧！',pose:'07_挥手告别.png',target:'contact'}
+};
+function setGuidePose(src,responding=false) {
+  const generation=++guidePlaybackGeneration;
+  guidePose.src=poseRoot+src;
+  guideVisual.classList.remove('is-reacting');
+  if(motionReduced){guidePose.hidden=false;guideAction.hidden=true;return;}
+  const videoSource=responding?guideAction.dataset.point:guideAction.dataset.idle;
+  guidePose.hidden=true;
+  guideAction.hidden=false;
+  if(guideAction.getAttribute('src')!==videoSource)guideAction.src=videoSource;
+  guideAction.loop=!responding;
+  const start=()=>{
+    if(generation!==guidePlaybackGeneration || !guideDialog.open) return;
+    guideAction.currentTime=responding ? .65 : 0;
+    guideAction.play().catch(()=>{if(generation===guidePlaybackGeneration){guidePose.hidden=false;guideAction.hidden=true;}});
+  };
+  if(guideAction.readyState>=1)start();
+  else guideAction.addEventListener('loadedmetadata',start,{once:true});
+  void guideVisual.offsetWidth;
+  guideVisual.classList.add('is-reacting');
+}
+guideAction.addEventListener('error',()=>{guidePose.hidden=false;guideAction.hidden=true;});
+function openGuide(trigger) {
+  guideTrigger=trigger;
+  const scene=sceneMessages[activeScene];
+  guideTitle.textContent=scene.title;
+  guideMessage.textContent=scene.message;
+  guideResponse.textContent='';
+  choiceButtons.forEach(button=>{button.disabled=false;button.classList.remove('selected');});
+  guideDialog.showModal();
+  document.dispatchEvent(new Event('portfolio:modal'));
+  document.body.classList.add('dialog-open');
+  setGuidePose(scene.pose);
+}
+document.querySelectorAll('[data-open-guide]').forEach(button=>button.addEventListener('click',()=>openGuide(button)));
+guideDialog.querySelector('.guide-close').addEventListener('click',()=>guideDialog.close());
+guideDialog.addEventListener('close',()=>{
+  clearTimeout(responseTimer);
+  guidePlaybackGeneration++;
+  guideAction.pause();
+  document.dispatchEvent(new Event('portfolio:modal'));
+  document.body.classList.remove('dialog-open');
+  if(guideDialog.returnValue!=='navigate') guideTrigger?.focus({preventScroll:true});
+  guideDialog.returnValue='';
+});
+guideDialog.addEventListener('click',event=>{
+  if(event.target!==guideDialog)return;
+  const rect=guideDialog.getBoundingClientRect();
+  if(event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom) guideDialog.close();
+});
+choiceButtons.forEach(button=>button.addEventListener('click',()=>{
+  const destination=destinations[button.dataset.destination];
+  choiceButtons.forEach(choice=>{choice.disabled=true;choice.classList.toggle('selected',choice===button);});
+  guideResponse.textContent=destination.response;
+  setGuidePose(destination.pose,true);
+  responseTimer=setTimeout(()=>{
+    guideDialog.close('navigate');
+    if(destination.filter) document.dispatchEvent(new CustomEvent('portfolio:filter',{detail:destination.filter}));
+    const target=document.querySelector('#'+destination.target);
+    window.requestAnimationFrame(()=>{
+      target.scrollIntoView({behavior:motionReduced?'auto':'smooth',block:'start'});
+    });
+  },motionReduced?180:1800);
+}));
+
+const sections=[...document.querySelectorAll('main>section[id]')];
+const navLinks=[...document.querySelectorAll('.site-header nav a')];
+const hero=document.querySelector('.hero');
+const heroVideo=document.querySelector('#hero-video');
+const heroPlay=document.querySelector('#hero-play');
+const heroMobile=matchMedia('(max-width: 0px)');
+heroVideo.autoplay=!motionReduced;
+let heroVisible=true;
+let heroPaused=motionReduced;
+function updateHeroPlayback(){
+  if(heroVisible&&!heroPaused&&!document.hidden&&!document.querySelector('dialog[open]'))heroVideo.play().catch(()=>{heroPlay.textContent='▶';heroPlay.setAttribute('aria-label','播放首页视频');});
+  else heroVideo.pause();
+}
+function selectHeroVideo(){
+  const source=heroMobile.matches?heroVideo.dataset.mobile:heroVideo.dataset.desktop;
+  if(heroVideo.getAttribute('src')!==source){heroVideo.src=source;heroVideo.load();}
+  updateHeroPlayback();
+}
+heroVideo.addEventListener('play',()=>{
+  heroPlay.textContent='Ⅱ';
+  heroPlay.setAttribute('aria-label','暂停首页视频');
+});
+heroVideo.addEventListener('pause',()=>{
+  heroPlay.textContent='▶';
+  heroPlay.setAttribute('aria-label','播放首页视频');
+});
+heroPlay.addEventListener('click',()=>{
+  heroPaused=!heroVideo.paused;
+  updateHeroPlayback();
+});
+if(heroMobile.addEventListener)heroMobile.addEventListener('change',selectHeroVideo);
+else heroMobile.addListener(selectHeroVideo);
+document.addEventListener('visibilitychange',updateHeroPlayback);
+document.addEventListener('portfolio:modal',updateHeroPlayback);
+const heroObserver=new IntersectionObserver(entries=>{
+  heroVisible=entries[0].isIntersecting;
+  updateHeroPlayback();
+},{threshold:.2});
+heroObserver.observe(hero);
+selectHeroVideo();
+let scrollFrame=false;
+function syncScene(){
+  scrollFrame=false;
+  const anchor=window.innerHeight*.40;
+  const section=sections.find(element=>{
+    const bounds=element.getBoundingClientRect();
+    return bounds.top<=anchor && bounds.bottom>anchor;
+  });
+  if(section && activeScene!==section.id){
+    activeScene=section.id;
+    guideHint.textContent=sceneMessages[activeScene].hint;
+    navLinks.forEach(link=>link.setAttribute('aria-current',String(link.hash==='#'+section.id)));
+  }
+  if(!motionReduced){
+    const amount=Math.min(window.scrollY,hero.offsetHeight)*.13;
+    hero.style.setProperty('--hero-shift',amount+'px');
+  }
+}
+window.addEventListener('scroll',()=>{
+  if(!scrollFrame){scrollFrame=true;requestAnimationFrame(syncScene);}
+},{passive:true});
+syncScene();
+
+if(!motionReduced && 'IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.about-layout,.works-heading,.project-index-head,.workflow-heading,.workflow-layout,.skills-layout,.contact-layout').forEach(element=>{
+    element.classList.add('reveal');
+    observer.observe(element);
+  });
+}
+
+
+
+
+
+
+
+
+
+</script>
+<script>
+const opening = document.querySelector('#opening');
+const sound = document.querySelector('#sound');
+const play = document.querySelector('#play-toggle');
+const videoProgress = document.querySelector('#video-progress');
+const enter = document.querySelector('#enter-portfolio');
+const openingMobile = matchMedia('(max-width: 0px)');
+const reducedOpening = matchMedia('(prefers-reduced-motion: reduce)').matches;
+opening.autoplay=!reducedOpening;
+function selectOpeningVideo(){
+  const source=openingMobile.matches?opening.dataset.mobile:opening.dataset.desktop;
+  if(opening.getAttribute('src')!==source){opening.src=source;opening.load();}
+  if(!reducedOpening)opening.play().catch(()=>{play.textContent='▶';play.setAttribute('aria-label','播放开场视频');});
+  else opening.pause();
+}
+if(openingMobile.addEventListener)openingMobile.addEventListener('change',selectOpeningVideo);
+else openingMobile.addListener(selectOpeningVideo);
+selectOpeningVideo();
+
+sound.addEventListener('click', () => {
+  opening.muted = !opening.muted;
+  sound.setAttribute('aria-pressed', String(!opening.muted));
+  sound.innerHTML = opening.muted ? '静音 <span>◖))</span>' : '有声 <span>◖))</span>';
+});
+play.addEventListener('click', () => {
+  if (opening.paused) opening.play().catch(() => {});
+  else opening.pause();
+});
+function updatePlay() {
+  play.textContent = opening.paused ? '▶' : 'Ⅱ';
+  play.setAttribute('aria-label', opening.paused ? '播放视频' : '暂停视频');
+}
+opening.addEventListener('play', updatePlay);
+opening.addEventListener('pause', updatePlay);
+opening.addEventListener('timeupdate', () => {
+  if (Number.isFinite(opening.duration)) videoProgress.style.width = (opening.currentTime / opening.duration * 100) + '%';
+});
+enter.addEventListener('click', event => {
+  event.preventDefault();
+  const stage = document.querySelector('.intro-stage');
+  stage.classList.add('is-leaving');
+  setTimeout(() => {
+    stage.classList.add('is-hidden');
+    stage.setAttribute('aria-hidden','true');
+    document.body.classList.remove('intro-open');
+    opening.pause();
+    window.scrollTo(0,0);
+  }, 350);
+});
+
+
+
+
+</script>
+</body>
+</html>
